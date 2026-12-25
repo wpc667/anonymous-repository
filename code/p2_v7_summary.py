@@ -1,0 +1,48 @@
+# -*- coding: utf-8 -*-
+"""p2_v7_summary.py — v7 派生汇总（供论文数字溯源）。"""
+import os
+import pandas as pd, numpy as np
+import p2_interp_gpu as G
+OUT = os.path.join(G.ROOT, "results")
+
+j = pd.read_csv(os.path.join(OUT, "v7_llm_judge_agent.csv"))
+e = pd.read_csv(os.path.join(OUT, "v7_llm_explanations.csv"))
+c = pd.read_csv(os.path.join(OUT, "v7_llm_counterfactual.csv"))
+k = pd.read_csv(os.path.join(OUT, "v7_counterfactual_ksweep.csv"))
+a = pd.read_csv(os.path.join(OUT, "v7_llm_conflict_arbitration.csv"))
+uf = pd.read_csv(os.path.join(OUT, "v7_uci697_faithfulness.csv"))
+us = pd.read_csv(os.path.join(OUT, "v7_uci697_sparsity.csv"))
+rows = []
+orig = j[j.role == "teacher"].readability.astype(float)
+rows.append(("orig_readability", round(orig.mean(), 2)))
+rows.append(("orig_causal", round(j[j.role == "reviewer"].causal.astype(float).mean(), 2)))
+rows.append(("gen_readability", round(e.readability_score.mean(), 2)))
+rows.append(("gen_causal", round(e.causal_score.mean(), 2)))
+rows.append(("gen_numeric", round(j[j.role == "reviewer"].numeric.astype(float).mean(), 2)))
+rows.append(("gen_consistency", round(j[j.role == "reviewer"].consistency.astype(float).mean(), 2)))
+rows.append(("readability_gain", round(e.readability_score.mean() - orig.mean(), 2)))
+from scipy import stats
+t, p = stats.ttest_rel(e.groupby("item_id").readability_score.mean().values, orig.values)
+rows.append(("readability_gain_p", float(p)))
+rows.append(("cf_agent_validity", round(c[c.source == "agent_policy"].flipped.mean(), 3)))
+rows.append(("cf_random_validity", round(c[c.source == "random"].flipped.mean(), 3)))
+rows.append(("cf_k6_p90_validity", round(float(k[(k.k == 6) & (k.target == "P90")].validity.iloc[0]), 2)))
+rows.append(("cf_k10_p50_validity", round(float(k[(k.k == 10) & (k.target == "P50")].validity.iloc[0]), 2)))
+rows.append(("conflict_genuine", int((a.judgment == "genuine").sum())))
+rows.append(("conflict_acceptable", int((a.judgment == "acceptable").sum())))
+piv = uf.pivot_table(index=["seed", "fold"], columns="ordering", values="deletion_auc")
+rows.append(("uci_deletion_alpha", round(float(piv.alpha.mean()), 4)))
+rows.append(("uci_deletion_random", round(float(piv.random.mean()), 4)))
+t2, p2 = stats.ttest_rel(piv.alpha, piv.random)
+rows.append(("uci_deletion_p", float(p2)))
+ins = uf.pivot_table(index=["seed", "fold"], columns="ordering", values="insertion_auc")
+rows.append(("uci_insertion_alpha", round(float(ins.alpha.mean()), 4)))
+rows.append(("uci_insertion_random", round(float(ins.random.mean()), 4)))
+rows.append(("uci_active_rules", round(float(us.mean_active.mean()), 2)))
+rows.append(("uci_top5_coverage", round(float(us.coverage_top5.mean()), 3)))
+rows.append(("uci_top5_pct", round(100 * float(us.coverage_top5.mean()), 1)))
+sh = pd.read_csv(os.path.join(OUT, "v7_uci697_shap.csv"))
+rho = float(sh[sh.feature == "SPEARMAN_RHO"].shap_importance.iloc[0])
+rows.append(("uci_shap_rho", round(rho, 2)))
+pd.DataFrame(rows, columns=["metric", "value"]).to_csv(os.path.join(OUT, "v7_summary.csv"), index=False)
+print(pd.DataFrame(rows, columns=["metric", "value"]).to_string(index=False))

@@ -1,0 +1,381 @@
+{
+ "case": "CASE5",
+ "sample_id": "UCI697#1660",
+ "dataset": "UCI 697",
+ "split": "stratified 5-fold, seed 0, fold 0",
+ "true_label": "Graduate",
+ "true_code": 2,
+ "predicted": "Graduate",
+ "predicted_code": 2,
+ "correct": true,
+ "n_activated": 8,
+ "features": [
+  {
+   "feature": "u2_approved",
+   "cn": "Curricular units 2nd sem (approved)",
+   "value": 7.0,
+   "refs": [
+    0.0,
+    5.0,
+    8.0
+   ],
+   "level": "H",
+   "mu": [
+    0.0,
+    0.3333,
+    0.6667
+   ]
+  },
+  {
+   "feature": "u2_grade",
+   "cn": "Curricular units 2nd sem (grade)",
+   "value": 14.1429,
+   "refs": [
+    0.0,
+    12.2,
+    14.3875
+   ],
+   "level": "H",
+   "mu": [
+    0.0,
+    0.1118,
+    0.8882
+   ]
+  },
+  {
+   "feature": "u2_evals",
+   "cn": "Curricular units 2nd sem (evaluations)",
+   "value": 10.0,
+   "refs": [
+    5.0,
+    8.0,
+    13.0
+   ],
+   "level": "M",
+   "mu": [
+    0.0,
+    0.6,
+    0.4
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "rule_id": "R026",
+   "text": "IF u2_approved is H AND u2_grade is H AND u2_evals is M",
+   "levels": [
+    "H",
+    "H",
+    "M"
+   ],
+   "belief": [
+    0.07,
+    0.11,
+    0.6
+   ],
+   "theta": 1.0,
+   "alpha": 0.355265,
+   "rationale": "接近全优",
+   "contributions": {
+    "Dropout": -0.24359,
+    "Enrolled": -0.192308,
+    "Graduate": 0.435897
+   }
+  },
+  {
+   "rule_id": "R027",
+   "text": "IF u2_approved is H AND u2_grade is H AND u2_evals is H",
+   "levels": [
+    "H",
+    "H",
+    "H"
+   ],
+   "belief": [
+    0.03,
+    0.06,
+    0.72
+   ],
+   "theta": 1.0,
+   "alpha": 0.236844,
+   "rationale": "三高：毕业几乎确定",
+   "contributions": {
+    "Dropout": -0.0304,
+    "Enrolled": -0.041837,
+    "Graduate": 0.072237
+   }
+  },
+  {
+   "rule_id": "R017",
+   "text": "IF u2_approved is M AND u2_grade is H AND u2_evals is M",
+   "levels": [
+    "M",
+    "H",
+    "M"
+   ],
+   "belief": [
+    0.18,
+    0.2,
+    0.4
+   ],
+   "theta": 1.0,
+   "alpha": 0.177633,
+   "rationale": "高均分 + 高参与，毕业倾向明确",
+   "contributions": {
+    "Dropout": 0.027538,
+    "Enrolled": 0.025366,
+    "Graduate": -0.052905
+   }
+  },
+  {
+   "rule_id": "R018",
+   "text": "IF u2_approved is M AND u2_grade is H AND u2_evals is H",
+   "levels": [
+    "M",
+    "H",
+    "H"
+   ],
+   "belief": [
+    0.12,
+    0.16,
+    0.5
+   ],
+   "theta": 1.0,
+   "alpha": 0.118422,
+   "rationale": "高均分高参与、中等学分，接近毕业",
+   "contributions": {
+    "Dropout": 0.005334,
+    "Enrolled": 0.006274,
+    "Graduate": -0.011607
+   }
+  },
+  {
+   "rule_id": "R023",
+   "text": "IF u2_approved is H AND u2_grade is M AND u2_evals is M",
+   "levels": [
+    "H",
+    "M",
+    "M"
+   ],
+   "belief": [
+    0.16,
+    0.18,
+    0.44
+   ],
+   "theta": 1.0,
+   "alpha": 0.044735,
+   "rationale": "两项达标，毕业倾向明显",
+   "contributions": {
+    "Dropout": 0.003646,
+    "Enrolled": 0.003167,
+    "Graduate": -0.006813
+   }
+  },
+  {
+   "rule_id": "R024",
+   "text": "IF u2_approved is H AND u2_grade is M AND u2_evals is H",
+   "levels": [
+    "H",
+    "M",
+    "H"
+   ],
+   "belief": [
+    0.1,
+    0.13,
+    0.55
+   ],
+   "theta": 1.0,
+   "alpha": 0.029823,
+   "rationale": "学分 + 高参与 + 高均分，强毕业",
+   "contributions": {
+    "Dropout": 0.00032,
+    "Enrolled": 0.000168,
+    "Graduate": -0.000487
+   }
+  },
+  {
+   "rule_id": "R014",
+   "text": "IF u2_approved is M AND u2_grade is M AND u2_evals is M",
+   "levels": [
+    "M",
+    "M",
+    "M"
+   ],
+   "belief": [
+    0.3,
+    0.24,
+    0.24
+   ],
+   "theta": 1.0,
+   "alpha": 0.022367,
+   "rationale": "全面中等：在读类的主场",
+   "contributions": {
+    "Dropout": 0.004991,
+    "Enrolled": 0.003211,
+    "Graduate": -0.008202
+   }
+  },
+  {
+   "rule_id": "R015",
+   "text": "IF u2_approved is M AND u2_grade is M AND u2_evals is H",
+   "levels": [
+    "M",
+    "M",
+    "H"
+   ],
+   "belief": [
+    0.22,
+    0.22,
+    0.34
+   ],
+   "theta": 1.0,
+   "alpha": 0.014912,
+   "rationale": "中等结果 + 高参与，偏毕业",
+   "contributions": {
+    "Dropout": 0.002013,
+    "Enrolled": 0.001653,
+    "Graduate": -0.003666
+   }
+  }
+ ],
+ "fusion": {
+  "method": "single-level ER, 27 rules",
+  "steps": [
+   {
+    "step": 1,
+    "rule_index": 25,
+    "alpha": 0.355265,
+    "belief_after": [
+     0.089744,
+     0.141026,
+     0.769231
+    ],
+    "delta_vs_prev": [
+     -0.24359,
+     -0.192308,
+     0.435897
+    ],
+    "ignorance": 0.0
+   },
+   {
+    "step": 2,
+    "rule_index": 26,
+    "alpha": 0.236844,
+    "belief_after": [
+     0.059344,
+     0.099189,
+     0.841468
+    ],
+    "delta_vs_prev": [
+     -0.0304,
+     -0.041837,
+     0.072237
+    ],
+    "ignorance": 0.0
+   },
+   {
+    "step": 3,
+    "rule_index": 16,
+    "alpha": 0.177633,
+    "belief_after": [
+     0.086882,
+     0.124555,
+     0.788563
+    ],
+    "delta_vs_prev": [
+     0.027538,
+     0.025366,
+     -0.052905
+    ],
+    "ignorance": 0.0
+   },
+   {
+    "step": 4,
+    "rule_index": 17,
+    "alpha": 0.118422,
+    "belief_after": [
+     0.092216,
+     0.130829,
+     0.776956
+    ],
+    "delta_vs_prev": [
+     0.005334,
+     0.006274,
+     -0.011607
+    ],
+    "ignorance": 0.0
+   },
+   {
+    "step": 5,
+    "rule_index": 22,
+    "alpha": 0.044735,
+    "belief_after": [
+     0.095862,
+     0.133996,
+     0.770142
+    ],
+    "delta_vs_prev": [
+     0.003646,
+     0.003167,
+     -0.006813
+    ],
+    "ignorance": 0.0
+   },
+   {
+    "step": 6,
+    "rule_index": 23,
+    "alpha": 0.029823,
+    "belief_after": [
+     0.096182,
+     0.134163,
+     0.769655
+    ],
+    "delta_vs_prev": [
+     0.00032,
+     0.000168,
+     -0.000487
+    ],
+    "ignorance": 0.0
+   },
+   {
+    "step": 7,
+    "rule_index": 13,
+    "alpha": 0.022367,
+    "belief_after": [
+     0.101173,
+     0.137374,
+     0.761453
+    ],
+    "delta_vs_prev": [
+     0.004991,
+     0.003211,
+     -0.008202
+    ],
+    "ignorance": 0.0
+   },
+   {
+    "step": 8,
+    "rule_index": 14,
+    "alpha": 0.014912,
+    "belief_after": [
+     0.103186,
+     0.139027,
+     0.757786
+    ],
+    "delta_vs_prev": [
+     0.002013,
+     0.001653,
+     -0.003666
+    ],
+    "ignorance": 0.0
+   }
+  ],
+  "final_belief": [
+   0.103186,
+   0.139027,
+   0.757786
+  ],
+  "final_prediction": "Graduate",
+  "raw_er_norm": 4394658897201.601,
+  "argmax_matches_raw": true
+ }
+}

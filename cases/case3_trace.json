@@ -1,0 +1,553 @@
+{
+ "sample_id": "OULAD#5334",
+ "internal_index": 5334,
+ "dataset": "OULAD",
+ "split": "group_kfold s0 f0",
+ "true_label": "S_Dropout",
+ "true_code": 2,
+ "predicted": "M_Enrolled",
+ "predicted_code": 1,
+ "correct": false,
+ "n_activated": 32,
+ "features": [
+  {
+   "feature": "x1_clicks_wk",
+   "cn": "weekly clicks",
+   "value": 9.5,
+   "refs": [
+    0.25,
+    56.75,
+    211.75
+   ],
+   "level": "L",
+   "mu": [
+    0.8363,
+    0.1637,
+    0.0
+   ]
+  },
+  {
+   "feature": "x1_active_wk",
+   "cn": "active weeks",
+   "value": 0.75,
+   "refs": [
+    0.25,
+    3.0,
+    7.5
+   ],
+   "level": "L",
+   "mu": [
+    0.8182,
+    0.1818,
+    0.0
+   ]
+  },
+  {
+   "feature": "x1_coverage",
+   "cn": "resource coverage",
+   "value": 0.0354,
+   "refs": [
+    0.0022,
+    0.087,
+    0.1786
+   ],
+   "level": "L",
+   "mu": [
+    0.6084,
+    0.3916,
+    0.0
+   ]
+  },
+  {
+   "feature": "x2_score",
+   "cn": "mean assessment score",
+   "value": 46.0,
+   "refs": [
+    0.0,
+    60.0,
+    90.0
+   ],
+   "level": "M",
+   "mu": [
+    0.2333,
+    0.7667,
+    0.0
+   ]
+  },
+  {
+   "feature": "x2_tma",
+   "cn": "TMA score",
+   "value": 46.0,
+   "refs": [
+    0.0,
+    0.0,
+    88.0
+   ],
+   "level": "H",
+   "mu": [
+    0.0,
+    0.4773,
+    0.5227
+   ]
+  },
+  {
+   "feature": "x2_rank",
+   "cn": "assessment rank",
+   "value": 0.0324,
+   "refs": [
+    0.0,
+    0.1812,
+    0.8495
+   ],
+   "level": "L",
+   "mu": [
+    0.8211,
+    0.1789,
+    0.0
+   ]
+  },
+  {
+   "feature": "x3_content",
+   "cn": "content visits",
+   "value": 14.0,
+   "refs": [
+    0.0,
+    73.0,
+    328.0
+   ],
+   "level": "L",
+   "mu": [
+    0.8082,
+    0.1918,
+    0.0
+   ]
+  },
+  {
+   "feature": "x3_resource",
+   "cn": "resource visits",
+   "value": 6.0,
+   "refs": [
+    0.0,
+    8.0,
+    30.0
+   ],
+   "level": "M",
+   "mu": [
+    0.25,
+    0.75,
+    0.0
+   ]
+  },
+  {
+   "feature": "x3_revisit",
+   "cn": "revisit rate",
+   "value": 2.4545,
+   "refs": [
+    0.0,
+    7.2143,
+    19.625
+   ],
+   "level": "L",
+   "mu": [
+    0.6598,
+    0.3402,
+    0.0
+   ]
+  },
+  {
+   "feature": "x4_forum",
+   "cn": "forum posts",
+   "value": 10.0,
+   "refs": [
+    0.0,
+    27.0,
+    216.0
+   ],
+   "level": "L",
+   "mu": [
+    0.6296,
+    0.3704,
+    0.0
+   ]
+  },
+  {
+   "feature": "x4_forum_ratio",
+   "cn": "forum ratio",
+   "value": 0.2632,
+   "refs": [
+    0.0,
+    0.126,
+    0.3837
+   ],
+   "level": "H",
+   "mu": [
+    0.0,
+    0.4677,
+    0.5323
+   ]
+  },
+  {
+   "feature": "x4_forum_days",
+   "cn": "forum days",
+   "value": 1.0,
+   "refs": [
+    0.0,
+    4.0,
+    21.0
+   ],
+   "level": "L",
+   "mu": [
+    0.75,
+    0.25,
+    0.0
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "rule_id": "R058",
+   "text": "IF x3_content is 低 AND x3_resource is 中 AND x3_revisit is 低",
+   "antecedent": {
+    "x3_content": 0,
+    "x3_resource": 1,
+    "x3_revisit": 0
+   },
+   "belief": [
+    0.174533,
+    0.697065,
+    0.058403
+   ],
+   "theta": 1.0,
+   "group": "X₃ 资源使用组",
+   "pattern": "两低一中",
+   "rationale": "两项低档一项中档：整体偏弱，但尚有一项未崩",
+   "alpha": 0.097499,
+   "contributions": {
+    "N_Graduate": -0.145664,
+    "M_Enrolled": 0.416199,
+    "S_Dropout": -0.270535
+   }
+  },
+  {
+   "rule_id": "R001",
+   "text": "IF x1_clicks_wk is 低 AND x1_active_wk is 低 AND x1_coverage is 低",
+   "antecedent": {
+    "x1_clicks_wk": 0,
+    "x1_active_wk": 0,
+    "x1_coverage": 0
+   },
+   "belief": [
+    0.244779,
+    0.386274,
+    0.283947
+   ],
+   "theta": 1.0,
+   "group": "X₁ 行为投入组",
+   "pattern": "全低",
+   "rationale": "三项指标同时落在最低档：学习投入/掌握水平系统性不足，风险指向明确",
+   "alpha": 0.094692,
+   "contributions": {
+    "N_Graduate": 0.024649,
+    "M_Enrolled": -0.124641,
+    "S_Dropout": 0.099992
+   }
+  },
+  {
+   "rule_id": "R002",
+   "text": "IF x1_clicks_wk is 低 AND x1_active_wk is 低 AND x1_coverage is 中",
+   "antecedent": {
+    "x1_clicks_wk": 0,
+    "x1_active_wk": 0,
+    "x1_coverage": 1
+   },
+   "belief": [
+    0.311381,
+    0.21797,
+    0.410649
+   ],
+   "theta": 1.0,
+   "group": "X₁ 行为投入组",
+   "pattern": "两低一中",
+   "rationale": "两项低档一项中档：整体偏弱，但尚有一项未崩",
+   "alpha": 0.071901,
+   "contributions": {
+    "N_Graduate": 0.032617,
+    "M_Enrolled": -0.105179,
+    "S_Dropout": 0.072563
+   }
+  },
+  {
+   "rule_id": "R059",
+   "text": "IF x3_content is 低 AND x3_resource is 中 AND x3_revisit is 中",
+   "antecedent": {
+    "x3_content": 0,
+    "x3_resource": 1,
+    "x3_revisit": 1
+   },
+   "belief": [
+    0.629804,
+    0.101152,
+    0.169044
+   ],
+   "theta": 1.0,
+   "group": "X₃ 资源使用组",
+   "pattern": "一低两中",
+   "rationale": "一项低档两项中档：单点薄弱，尚未扩散",
+   "alpha": 0.067486,
+   "contributions": {
+    "N_Graduate": 0.094415,
+    "M_Enrolled": -0.086995,
+    "S_Dropout": -0.00742
+   }
+  },
+  {
+   "rule_id": "R040",
+   "text": "IF x2_score is 中 AND x2_tma is 中 AND x2_rank is 低",
+   "antecedent": {
+    "x2_score": 1,
+    "x2_tma": 1,
+    "x2_rank": 0
+   },
+   "belief": [
+    0.191384,
+    0.469334,
+    0.259283
+   ],
+   "theta": 1.0,
+   "group": "X₂ 学业成绩组",
+   "pattern": "一低两中",
+   "rationale": "一项低档两项中档：单点薄弱，尚未扩散",
+   "alpha": 0.065335,
+   "contributions": {
+    "N_Graduate": -0.02421,
+    "M_Enrolled": 0.017146,
+    "S_Dropout": 0.007064
+   }
+  },
+  {
+   "rule_id": "R043",
+   "text": "IF x2_score is 中 AND x2_tma is 高 AND x2_rank is 低",
+   "antecedent": {
+    "x2_score": 1,
+    "x2_tma": 2,
+    "x2_rank": 0
+   },
+   "belief": [
+    0.011301,
+    0.209305,
+    0.629394
+   ],
+   "theta": 0.75,
+   "group": "X₂ 学业成绩组",
+   "pattern": "三态混合",
+   "rationale": "三档各一：无一致方向，机理上无法归一，必须承认不确定",
+   "alpha": 0.053061,
+   "contributions": {
+    "N_Graduate": -0.034543,
+    "M_Enrolled": -0.022404,
+    "S_Dropout": 0.056946
+   }
+  },
+  {
+   "rule_id": "R085",
+   "text": "IF x4_forum is 低 AND x4_forum_ratio is 中 AND x4_forum_days is 低",
+   "antecedent": {
+    "x4_forum": 0,
+    "x4_forum_ratio": 1,
+    "x4_forum_days": 0
+   },
+   "belief": [
+    0.255094,
+    0.243023,
+    0.411882
+   ],
+   "theta": 1.0,
+   "group": "X₄ 社交互动组",
+   "pattern": "两低一中",
+   "rationale": "两项低档一项中档：整体偏弱，但尚有一项未崩",
+   "alpha": 0.052843,
+   "contributions": {
+    "N_Graduate": -0.000409,
+    "M_Enrolled": -0.018053,
+    "S_Dropout": 0.018462
+   }
+  },
+  {
+   "rule_id": "R055",
+   "text": "IF x3_content is 低 AND x3_resource is 低 AND x3_revisit is 低",
+   "antecedent": {
+    "x3_content": 0,
+    "x3_resource": 0,
+    "x3_revisit": 0
+   },
+   "belief": [
+    0.171855,
+    0.270168,
+    0.497976
+   ],
+   "theta": 1.0,
+   "group": "X₃ 资源使用组",
+   "pattern": "全低",
+   "rationale": "三项指标同时落在最低档：学习投入/掌握水平系统性不足，风险指向明确",
+   "alpha": 0.046873,
+   "contributions": {
+    "N_Graduate": -0.009736,
+    "M_Enrolled": -0.011543,
+    "S_Dropout": 0.02128
+   }
+  }
+ ],
+ "fusion": {
+  "method": "sequential ER (Yang & Xu 2002, no log-domain trick)",
+  "steps": [
+   {
+    "step": 1,
+    "rule_index": 57,
+    "alpha": 0.09749905836315478,
+    "belief_after": [
+     0.187669,
+     0.749532,
+     0.062799
+    ],
+    "delta_vs_prev": [
+     -0.145664,
+     0.416199,
+     -0.270535
+    ],
+    "ignorance": 0.07
+   },
+   {
+    "step": 2,
+    "rule_index": 0,
+    "alpha": 0.09469218688903602,
+    "belief_after": [
+     0.212318,
+     0.624891,
+     0.16279
+    ],
+    "delta_vs_prev": [
+     0.024649,
+     -0.124641,
+     0.099992
+    ],
+    "ignorance": 0.333646
+   },
+   {
+    "step": 3,
+    "rule_index": 1,
+    "alpha": 0.07190055084991191,
+    "belief_after": [
+     0.244935,
+     0.519712,
+     0.235353
+    ],
+    "delta_vs_prev": [
+     0.032617,
+     -0.105179,
+     0.072563
+    ],
+    "ignorance": 0.390051
+   },
+   {
+    "step": 4,
+    "rule_index": 58,
+    "alpha": 0.06748633999235462,
+    "belief_after": [
+     0.33935,
+     0.432717,
+     0.227933
+    ],
+    "delta_vs_prev": [
+     0.094415,
+     -0.086995,
+     -0.00742
+    ],
+    "ignorance": 0.418843
+   },
+   {
+    "step": 5,
+    "rule_index": 39,
+    "alpha": 0.06533455858922238,
+    "belief_after": [
+     0.315139,
+     0.449864,
+     0.234997
+    ],
+    "delta_vs_prev": [
+     -0.02421,
+     0.017146,
+     0.007064
+    ],
+    "ignorance": 0.431386
+   },
+   {
+    "step": 6,
+    "rule_index": 42,
+    "alpha": 0.05306084931328639,
+    "belief_after": [
+     0.280597,
+     0.42746,
+     0.291943
+    ],
+    "delta_vs_prev": [
+     -0.034543,
+     -0.022404,
+     0.056946
+    ],
+    "ignorance": 0.443454
+   },
+   {
+    "step": 7,
+    "rule_index": 84,
+    "alpha": 0.05284300285509675,
+    "belief_after": [
+     0.280188,
+     0.409407,
+     0.310405
+    ],
+    "delta_vs_prev": [
+     -0.000409,
+     -0.018053,
+     0.018462
+    ],
+    "ignorance": 0.44952
+   },
+   {
+    "step": 8,
+    "rule_index": 54,
+    "alpha": 0.04687265606963161,
+    "belief_after": [
+     0.270451,
+     0.397863,
+     0.331685
+    ],
+    "delta_vs_prev": [
+     -0.009736,
+     -0.011543,
+     0.02128
+    ],
+    "ignorance": 0.452871
+   }
+  ],
+  "final_belief": [
+   0.282262,
+   0.387325,
+   0.330412
+  ],
+  "final_prediction": "M_Enrolled",
+  "npz_probs": [
+   0.282262,
+   0.387325,
+   0.330412
+  ],
+  "match_npz": true
+ },
+ "config": {
+  "arch": "flat",
+  "rules": "random",
+  "theta_source": "random"
+ },
+ "group_beliefs": null,
+ "case": "CASE3",
+ "same_student_as": "OULAD#5334 (case1)"
+}

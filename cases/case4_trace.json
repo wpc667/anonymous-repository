@@ -1,0 +1,41 @@
+{
+ "case": "CASE4",
+ "kind": "rule-level beta rewrite under anchoring",
+ "source": "results_d050/single/flat_llm_l1_lam0.5_group_kfold_s1_f4_gp3_d0.5/predictions.npz",
+ "rule_index": 49,
+ "rule": {
+  "rule_id": "R050",
+  "text": "IF x2_score is 高 AND x2_tma is 中 AND x2_rank is 中",
+  "antecedent": {
+   "x2_score": 2,
+   "x2_tma": 1,
+   "x2_rank": 1
+  },
+  "belief": [
+   0.3643,
+   0.2622,
+   0.2833
+  ],
+  "theta": 1.0,
+  "group": "X₂ 学业成绩组",
+  "pattern": "两中一高",
+  "rationale": "两项中档一项高档：整体平稳偏优"
+ },
+ "beta_before": [
+  0.3643,
+  0.2622,
+  0.2833
+ ],
+ "beta_after": [
+  0.935281,
+  0.040453,
+  0.0
+ ],
+ "delta": [
+  0.570981,
+  -0.221747,
+  -0.2833
+ ],
+ "mean_abs_delta": 0.358676,
+ "d_beta_run": 0.090511
+}

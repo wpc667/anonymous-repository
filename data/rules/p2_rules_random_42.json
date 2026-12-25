@@ -1,0 +1,2011 @@
+{
+ "source": "random",
+ "seed": 42,
+ "states": [
+  "N",
+  "M",
+  "S"
+ ],
+ "groups": {
+  "X1": {
+   "features": [
+    "x1_clicks_wk",
+    "x1_active_wk",
+    "x1_coverage"
+   ],
+   "delta": [
+    0.4,
+    0.35,
+    0.25
+   ],
+   "rules": [
+    {
+     "rule_id": "R001",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 0,
+      "x1_active_wk": 0,
+      "x1_coverage": 0
+     },
+     "belief": [
+      0.08952631298552247,
+      0.5742667765073047,
+      0.25120691050717275
+     ],
+     "ignorance": 0.085,
+     "theta": 1.0,
+     "pattern": "全低",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R002",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 0,
+      "x1_active_wk": 0,
+      "x1_coverage": 1
+     },
+     "belief": [
+      0.6853464842328998,
+      0.12733748484941326,
+      0.12731603091768684
+     ],
+     "ignorance": 0.06,
+     "theta": 1.0,
+     "pattern": "两低一中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R003",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 0,
+      "x1_active_wk": 0,
+      "x1_coverage": 2
+     },
+     "belief": [
+      0.017610516164958286,
+      0.5919041195852562,
+      0.2704853642497854
+     ],
+     "ignorance": 0.12,
+     "theta": 0.75,
+     "pattern": "两低一高",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R004",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 0,
+      "x1_active_wk": 1,
+      "x1_coverage": 0
+     },
+     "belief": [
+      0.24337063507525716,
+      0.004111220745742173,
+      0.6925181441790007
+     ],
+     "ignorance": 0.06,
+     "theta": 1.0,
+     "pattern": "两低一中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R005",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 0,
+      "x1_active_wk": 1,
+      "x1_coverage": 1
+     },
+     "belief": [
+      0.7303682680384491,
+      0.0975856384058202,
+      0.08204609355573075
+     ],
+     "ignorance": 0.09,
+     "theta": 1.0,
+     "pattern": "一低两中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R006",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 0,
+      "x1_active_wk": 1,
+      "x1_coverage": 2
+     },
+     "belief": [
+      0.13153641822215126,
+      0.23550165929915107,
+      0.4829619224786976
+     ],
+     "ignorance": 0.15,
+     "theta": 0.75,
+     "pattern": "三态混合",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R007",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 0,
+      "x1_active_wk": 2,
+      "x1_coverage": 0
+     },
+     "belief": [
+      0.26812365973534186,
+      0.1631976645740582,
+      0.44867867569059977
+     ],
+     "ignorance": 0.12,
+     "theta": 0.75,
+     "pattern": "两低一高",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R008",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 0,
+      "x1_active_wk": 2,
+      "x1_coverage": 1
+     },
+     "belief": [
+      0.13413413136825494,
+      0.3084871598380198,
+      0.4073787087937251
+     ],
+     "ignorance": 0.15,
+     "theta": 0.75,
+     "pattern": "三态混合",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R009",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 0,
+      "x1_active_wk": 2,
+      "x1_coverage": 2
+     },
+     "belief": [
+      0.22613987238711908,
+      0.5711427846169502,
+      0.08271734299593064
+     ],
+     "ignorance": 0.12,
+     "theta": 0.75,
+     "pattern": "一低两高",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R010",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 1,
+      "x1_active_wk": 0,
+      "x1_coverage": 0
+     },
+     "belief": [
+      0.4071191479093376,
+      0.5060617771971724,
+      0.026819074893490065
+     ],
+     "ignorance": 0.06,
+     "theta": 1.0,
+     "pattern": "两低一中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R011",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 1,
+      "x1_active_wk": 0,
+      "x1_coverage": 1
+     },
+     "belief": [
+      0.7155203051706882,
+      0.1430234677025146,
+      0.05145622712679743
+     ],
+     "ignorance": 0.09,
+     "theta": 1.0,
+     "pattern": "一低两中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R012",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 1,
+      "x1_active_wk": 0,
+      "x1_coverage": 2
+     },
+     "belief": [
+      0.3160867008724091,
+      0.3582795164762502,
+      0.17563378265134064
+     ],
+     "ignorance": 0.15,
+     "theta": 0.75,
+     "pattern": "三态混合",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R013",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 1,
+      "x1_active_wk": 1,
+      "x1_coverage": 0
+     },
+     "belief": [
+      0.20421837022788802,
+      0.05777516421279556,
+      0.6480064655593164
+     ],
+     "ignorance": 0.09,
+     "theta": 1.0,
+     "pattern": "一低两中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R014",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 1,
+      "x1_active_wk": 1,
+      "x1_coverage": 1
+     },
+     "belief": [
+      0.3787389429977291,
+      0.08497586222358652,
+      0.4462851947786843
+     ],
+     "ignorance": 0.09,
+     "theta": 1.0,
+     "pattern": "全中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R015",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 1,
+      "x1_active_wk": 1,
+      "x1_coverage": 2
+     },
+     "belief": [
+      0.011634827206397105,
+      0.7981004696001829,
+      0.09956470319341987
+     ],
+     "ignorance": 0.0907,
+     "theta": 1.0,
+     "pattern": "两中一高",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R016",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 1,
+      "x1_active_wk": 2,
+      "x1_coverage": 0
+     },
+     "belief": [
+      0.42085411434683856,
+      0.14472522586161726,
+      0.2844206597915443
+     ],
+     "ignorance": 0.15,
+     "theta": 0.75,
+     "pattern": "三态混合",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R017",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 1,
+      "x1_active_wk": 2,
+      "x1_coverage": 1
+     },
+     "belief": [
+      0.16006329259763052,
+      0.04134748258343774,
+      0.7065892248189319
+     ],
+     "ignorance": 0.092,
+     "theta": 1.0,
+     "pattern": "两中一高",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R018",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 1,
+      "x1_active_wk": 2,
+      "x1_coverage": 2
+     },
+     "belief": [
+      0.2055812948773597,
+      0.3864477999437185,
+      0.31027090517892175
+     ],
+     "ignorance": 0.0977,
+     "theta": 1.0,
+     "pattern": "一中两高",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R019",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 2,
+      "x1_active_wk": 0,
+      "x1_coverage": 0
+     },
+     "belief": [
+      0.22563892730267385,
+      0.6314132903445387,
+      0.022947782352787313
+     ],
+     "ignorance": 0.12,
+     "theta": 0.75,
+     "pattern": "两低一高",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R020",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 2,
+      "x1_active_wk": 0,
+      "x1_coverage": 1
+     },
+     "belief": [
+      0.2818068903510294,
+      0.059791391055816184,
+      0.5084017185931543
+     ],
+     "ignorance": 0.15,
+     "theta": 0.75,
+     "pattern": "三态混合",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R021",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 2,
+      "x1_active_wk": 0,
+      "x1_coverage": 2
+     },
+     "belief": [
+      0.16829880204262077,
+      0.108257394951018,
+      0.603443803006361
+     ],
+     "ignorance": 0.12,
+     "theta": 0.75,
+     "pattern": "一低两高",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R022",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 2,
+      "x1_active_wk": 1,
+      "x1_coverage": 0
+     },
+     "belief": [
+      0.24142785849781487,
+      0.18045947665249035,
+      0.42811266484969485
+     ],
+     "ignorance": 0.15,
+     "theta": 0.75,
+     "pattern": "三态混合",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R023",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 2,
+      "x1_active_wk": 1,
+      "x1_coverage": 1
+     },
+     "belief": [
+      0.07443582147939357,
+      0.7940980806942552,
+      0.03796609782635095
+     ],
+     "ignorance": 0.0935,
+     "theta": 1.0,
+     "pattern": "两中一高",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R024",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 2,
+      "x1_active_wk": 1,
+      "x1_coverage": 2
+     },
+     "belief": [
+      0.6450407409235389,
+      0.220188068523327,
+      0.03297119055313427
+     ],
+     "ignorance": 0.1018,
+     "theta": 1.0,
+     "pattern": "一中两高",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R025",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 2,
+      "x1_active_wk": 2,
+      "x1_coverage": 0
+     },
+     "belief": [
+      0.0016673668894192164,
+      0.5088430608522457,
+      0.3694895722583351
+     ],
+     "ignorance": 0.12,
+     "theta": 0.75,
+     "pattern": "一低两高",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R026",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 2,
+      "x1_active_wk": 2,
+      "x1_coverage": 1
+     },
+     "belief": [
+      0.4083556483136892,
+      0.46138415982381603,
+      0.02406019186249475
+     ],
+     "ignorance": 0.1062,
+     "theta": 1.0,
+     "pattern": "一中两高",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R027",
+     "group": "X₁ 行为投入组",
+     "antecedent": {
+      "x1_clicks_wk": 2,
+      "x1_active_wk": 2,
+      "x1_coverage": 2
+     },
+     "belief": [
+      0.156812740936307,
+      0.04350489802973931,
+      0.7024823610339538
+     ],
+     "ignorance": 0.0972,
+     "theta": 1.0,
+     "pattern": "全高",
+     "contradictory": false
+    }
+   ]
+  },
+  "X2": {
+   "features": [
+    "x2_score",
+    "x2_tma",
+    "x2_rank"
+   ],
+   "delta": [
+    0.4,
+    0.35,
+    0.25
+   ],
+   "rules": [
+    {
+     "rule_id": "R028",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 0,
+      "x2_tma": 0,
+      "x2_rank": 0
+     },
+     "belief": [
+      0.6234638756651242,
+      0.25660063643254816,
+      0.04193548790232768
+     ],
+     "ignorance": 0.078,
+     "theta": 1.0,
+     "pattern": "全低",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R029",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 0,
+      "x2_tma": 0,
+      "x2_rank": 1
+     },
+     "belief": [
+      0.16184380963223435,
+      0.17089251401848732,
+      0.5682636763492784
+     ],
+     "ignorance": 0.099,
+     "theta": 1.0,
+     "pattern": "两低一中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R030",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 0,
+      "x2_tma": 0,
+      "x2_rank": 2
+     },
+     "belief": [
+      0.23280874614855324,
+      0.5005938105845418,
+      0.14659744326690496
+     ],
+     "ignorance": 0.12,
+     "theta": 0.75,
+     "pattern": "两低一高",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R031",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 0,
+      "x2_tma": 1,
+      "x2_rank": 0
+     },
+     "belief": [
+      0.040699934500381715,
+      0.39913955413176305,
+      0.4570605113678553
+     ],
+     "ignorance": 0.1031,
+     "theta": 1.0,
+     "pattern": "两低一中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R032",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 0,
+      "x2_tma": 1,
+      "x2_rank": 1
+     },
+     "belief": [
+      0.2544747471796886,
+      0.45524149714649365,
+      0.2102837556738179
+     ],
+     "ignorance": 0.08,
+     "theta": 1.0,
+     "pattern": "一低两中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R033",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 0,
+      "x2_tma": 1,
+      "x2_rank": 2
+     },
+     "belief": [
+      0.4751417956495307,
+      0.3583188051865508,
+      0.016539399163918476
+     ],
+     "ignorance": 0.15,
+     "theta": 0.75,
+     "pattern": "三态混合",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R034",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 0,
+      "x2_tma": 2,
+      "x2_rank": 0
+     },
+     "belief": [
+      0.08677205207680955,
+      0.024270940759143277,
+      0.7689570071640471
+     ],
+     "ignorance": 0.12,
+     "theta": 0.75,
+     "pattern": "两低一高",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R035",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 0,
+      "x2_tma": 2,
+      "x2_rank": 1
+     },
+     "belief": [
+      0.09246987878672427,
+      0.1740715754117729,
+      0.5834585458015027
+     ],
+     "ignorance": 0.15,
+     "theta": 0.75,
+     "pattern": "三态混合",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R036",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 0,
+      "x2_tma": 2,
+      "x2_rank": 2
+     },
+     "belief": [
+      0.1134695451509027,
+      0.20905406103605656,
+      0.5574763938130407
+     ],
+     "ignorance": 0.12,
+     "theta": 0.75,
+     "pattern": "一低两高",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R037",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 1,
+      "x2_tma": 0,
+      "x2_rank": 0
+     },
+     "belief": [
+      0.33996949074151267,
+      0.10482090158656308,
+      0.4477096076719242
+     ],
+     "ignorance": 0.1075,
+     "theta": 1.0,
+     "pattern": "两低一中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R038",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 1,
+      "x2_tma": 0,
+      "x2_rank": 1
+     },
+     "belief": [
+      0.03609024607650574,
+      0.5450127783329342,
+      0.33889697559056015
+     ],
+     "ignorance": 0.08,
+     "theta": 1.0,
+     "pattern": "一低两中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R039",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 1,
+      "x2_tma": 0,
+      "x2_rank": 2
+     },
+     "belief": [
+      0.1821424692589824,
+      0.3723677456037429,
+      0.29548978513727453
+     ],
+     "ignorance": 0.15,
+     "theta": 0.75,
+     "pattern": "三态混合",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R040",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 1,
+      "x2_tma": 1,
+      "x2_rank": 0
+     },
+     "belief": [
+      0.05913812688539415,
+      0.6388814348035933,
+      0.2219804383110126
+     ],
+     "ignorance": 0.08,
+     "theta": 1.0,
+     "pattern": "一低两中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R041",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 1,
+      "x2_tma": 1,
+      "x2_rank": 1
+     },
+     "belief": [
+      0.3460553289387979,
+      0.47564515587409084,
+      0.08039951518711135
+     ],
+     "ignorance": 0.0979,
+     "theta": 1.0,
+     "pattern": "全中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R042",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 1,
+      "x2_tma": 1,
+      "x2_rank": 2
+     },
+     "belief": [
+      0.11423657334274016,
+      0.2534603305810182,
+      0.5458030960762416
+     ],
+     "ignorance": 0.0865,
+     "theta": 1.0,
+     "pattern": "两中一高",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R043",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 1,
+      "x2_tma": 2,
+      "x2_rank": 0
+     },
+     "belief": [
+      0.3933177170850996,
+      0.45507182543204433,
+      0.0016104574828561047
+     ],
+     "ignorance": 0.15,
+     "theta": 0.75,
+     "pattern": "三态混合",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R044",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 1,
+      "x2_tma": 2,
+      "x2_rank": 1
+     },
+     "belief": [
+      0.4326796238680253,
+      0.32700105357732534,
+      0.15201932255464934
+     ],
+     "ignorance": 0.0883,
+     "theta": 1.0,
+     "pattern": "两中一高",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R045",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 1,
+      "x2_tma": 2,
+      "x2_rank": 2
+     },
+     "belief": [
+      0.033887154184787584,
+      0.1093230478608369,
+      0.7598897979543756
+     ],
+     "ignorance": 0.0969,
+     "theta": 1.0,
+     "pattern": "一中两高",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R046",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 2,
+      "x2_tma": 0,
+      "x2_rank": 0
+     },
+     "belief": [
+      0.14706720231126807,
+      0.2755563037499622,
+      0.45737649393876967
+     ],
+     "ignorance": 0.12,
+     "theta": 0.75,
+     "pattern": "两低一高",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R047",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 2,
+      "x2_tma": 0,
+      "x2_rank": 1
+     },
+     "belief": [
+      0.05261432041110633,
+      0.4153271364629569,
+      0.3820585431259366
+     ],
+     "ignorance": 0.15,
+     "theta": 0.75,
+     "pattern": "三态混合",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R048",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 2,
+      "x2_tma": 0,
+      "x2_rank": 2
+     },
+     "belief": [
+      0.19110825596230324,
+      0.45306756769135026,
+      0.23582417634634648
+     ],
+     "ignorance": 0.12,
+     "theta": 0.75,
+     "pattern": "一低两高",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R049",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 2,
+      "x2_tma": 1,
+      "x2_rank": 0
+     },
+     "belief": [
+      0.21697748774938724,
+      0.024325110920214364,
+      0.6086974013303983
+     ],
+     "ignorance": 0.15,
+     "theta": 0.75,
+     "pattern": "三态混合",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R050",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 2,
+      "x2_tma": 1,
+      "x2_rank": 1
+     },
+     "belief": [
+      0.589531671665452,
+      0.04460488786332883,
+      0.2756634404712192
+     ],
+     "ignorance": 0.0902,
+     "theta": 1.0,
+     "pattern": "两中一高",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R051",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 2,
+      "x2_tma": 1,
+      "x2_rank": 2
+     },
+     "belief": [
+      0.7617572737678129,
+      0.0873283426133138,
+      0.049914383618873334
+     ],
+     "ignorance": 0.101,
+     "theta": 1.0,
+     "pattern": "一中两高",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R052",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 2,
+      "x2_tma": 2,
+      "x2_rank": 0
+     },
+     "belief": [
+      0.1139125266315257,
+      0.7191269264254666,
+      0.04696054694300775
+     ],
+     "ignorance": 0.12,
+     "theta": 0.75,
+     "pattern": "一低两高",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R053",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 2,
+      "x2_tma": 2,
+      "x2_rank": 1
+     },
+     "belief": [
+      0.3537179935643945,
+      0.4548173567502701,
+      0.08606464968533553
+     ],
+     "ignorance": 0.1054,
+     "theta": 1.0,
+     "pattern": "一中两高",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R054",
+     "group": "X₂ 学业成绩组",
+     "antecedent": {
+      "x2_score": 2,
+      "x2_tma": 2,
+      "x2_rank": 2
+     },
+     "belief": [
+      0.42698921057755673,
+      0.15028551074400784,
+      0.3279252786784355
+     ],
+     "ignorance": 0.0948,
+     "theta": 1.0,
+     "pattern": "全高",
+     "contradictory": false
+    }
+   ]
+  },
+  "X3": {
+   "features": [
+    "x3_content",
+    "x3_resource",
+    "x3_revisit"
+   ],
+   "delta": [
+    0.45,
+    0.3,
+    0.25
+   ],
+   "rules": [
+    {
+     "rule_id": "R055",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 0,
+      "x3_resource": 0,
+      "x3_revisit": 0
+     },
+     "belief": [
+      0.5057246974615942,
+      0.38660196186792056,
+      0.0476733406704851
+     ],
+     "ignorance": 0.06,
+     "theta": 1.0,
+     "pattern": "全低",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R056",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 0,
+      "x3_resource": 0,
+      "x3_revisit": 1
+     },
+     "belief": [
+      0.6998200259416442,
+      0.15008364762970472,
+      0.080096326428651
+     ],
+     "ignorance": 0.07,
+     "theta": 1.0,
+     "pattern": "两低一中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R057",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 0,
+      "x3_resource": 0,
+      "x3_revisit": 2
+     },
+     "belief": [
+      0.01751975697135228,
+      0.3761439055160508,
+      0.476336337512597
+     ],
+     "ignorance": 0.13,
+     "theta": 0.75,
+     "pattern": "两低一高",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R058",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 0,
+      "x3_resource": 1,
+      "x3_revisit": 0
+     },
+     "belief": [
+      0.015694460013138303,
+      0.673334119931132,
+      0.2409714200557296
+     ],
+     "ignorance": 0.07,
+     "theta": 1.0,
+     "pattern": "两低一中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R059",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 0,
+      "x3_resource": 1,
+      "x3_revisit": 1
+     },
+     "belief": [
+      0.3882326301144107,
+      0.07179351770298197,
+      0.4399738521826074
+     ],
+     "ignorance": 0.1,
+     "theta": 1.0,
+     "pattern": "一低两中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R060",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 0,
+      "x3_resource": 1,
+      "x3_revisit": 2
+     },
+     "belief": [
+      0.12089945683022868,
+      0.6825199501872018,
+      0.036580592982569535
+     ],
+     "ignorance": 0.16,
+     "theta": 0.75,
+     "pattern": "三态混合",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R061",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 0,
+      "x3_resource": 2,
+      "x3_revisit": 0
+     },
+     "belief": [
+      0.11617550351168748,
+      0.03354492319204368,
+      0.7202795732962688
+     ],
+     "ignorance": 0.13,
+     "theta": 0.75,
+     "pattern": "两低一高",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R062",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 0,
+      "x3_resource": 2,
+      "x3_revisit": 1
+     },
+     "belief": [
+      0.5071612577912219,
+      0.07210487241261458,
+      0.26073386979616336
+     ],
+     "ignorance": 0.16,
+     "theta": 0.75,
+     "pattern": "三态混合",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R063",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 0,
+      "x3_resource": 2,
+      "x3_revisit": 2
+     },
+     "belief": [
+      0.453001938199628,
+      0.21594290614286674,
+      0.20105515565750537
+     ],
+     "ignorance": 0.13,
+     "theta": 0.75,
+     "pattern": "一低两高",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R064",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 1,
+      "x3_resource": 0,
+      "x3_revisit": 0
+     },
+     "belief": [
+      0.09717820344691284,
+      0.03429988479592213,
+      0.798521911757165
+     ],
+     "ignorance": 0.07,
+     "theta": 1.0,
+     "pattern": "两低一中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R065",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 1,
+      "x3_resource": 0,
+      "x3_revisit": 1
+     },
+     "belief": [
+      0.5575673647788331,
+      0.24235400655060585,
+      0.10007862867056115
+     ],
+     "ignorance": 0.1,
+     "theta": 1.0,
+     "pattern": "一低两中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R066",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 1,
+      "x3_resource": 0,
+      "x3_revisit": 2
+     },
+     "belief": [
+      0.09025138293763142,
+      0.27196485698087164,
+      0.4777837600814969
+     ],
+     "ignorance": 0.16,
+     "theta": 0.75,
+     "pattern": "三态混合",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R067",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 1,
+      "x3_resource": 1,
+      "x3_revisit": 0
+     },
+     "belief": [
+      0.41571729029281906,
+      0.2884803894763903,
+      0.19580232023079067
+     ],
+     "ignorance": 0.1,
+     "theta": 1.0,
+     "pattern": "一低两中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R068",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 1,
+      "x3_resource": 1,
+      "x3_revisit": 1
+     },
+     "belief": [
+      0.030991241203460466,
+      0.06216258078535352,
+      0.8068461780111861
+     ],
+     "ignorance": 0.1,
+     "theta": 1.0,
+     "pattern": "全中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R069",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 1,
+      "x3_resource": 1,
+      "x3_revisit": 2
+     },
+     "belief": [
+      0.8180313901689078,
+      0.008105454675785804,
+      0.09386315515530645
+     ],
+     "ignorance": 0.08,
+     "theta": 1.0,
+     "pattern": "两中一高",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R070",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 1,
+      "x3_resource": 2,
+      "x3_revisit": 0
+     },
+     "belief": [
+      0.7206447186012107,
+      0.0033575032556438463,
+      0.11599777814314555
+     ],
+     "ignorance": 0.16,
+     "theta": 0.75,
+     "pattern": "三态混合",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R071",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 1,
+      "x3_resource": 2,
+      "x3_revisit": 1
+     },
+     "belief": [
+      0.24172131054537238,
+      0.3576510799874818,
+      0.32062760946714586
+     ],
+     "ignorance": 0.08,
+     "theta": 1.0,
+     "pattern": "两中一高",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R072",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 1,
+      "x3_resource": 2,
+      "x3_revisit": 2
+     },
+     "belief": [
+      0.12851059689298916,
+      0.6302398220317644,
+      0.1370495810752464
+     ],
+     "ignorance": 0.1042,
+     "theta": 1.0,
+     "pattern": "一中两高",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R073",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 2,
+      "x3_resource": 0,
+      "x3_revisit": 0
+     },
+     "belief": [
+      0.12166636136512798,
+      0.42417414213097354,
+      0.3241594965038985
+     ],
+     "ignorance": 0.13,
+     "theta": 0.75,
+     "pattern": "两低一高",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R074",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 2,
+      "x3_resource": 0,
+      "x3_revisit": 1
+     },
+     "belief": [
+      0.4178025640670674,
+      0.23668960676870893,
+      0.18550782916422365
+     ],
+     "ignorance": 0.16,
+     "theta": 0.75,
+     "pattern": "三态混合",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R075",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 2,
+      "x3_resource": 0,
+      "x3_revisit": 2
+     },
+     "belief": [
+      0.09893320333448563,
+      0.4611015524954875,
+      0.3099652441700269
+     ],
+     "ignorance": 0.13,
+     "theta": 0.75,
+     "pattern": "一低两高",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R076",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 2,
+      "x3_resource": 1,
+      "x3_revisit": 0
+     },
+     "belief": [
+      0.05350191871947162,
+      0.6909736986511803,
+      0.0955243826293481
+     ],
+     "ignorance": 0.16,
+     "theta": 0.75,
+     "pattern": "三态混合",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R077",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 2,
+      "x3_resource": 1,
+      "x3_revisit": 1
+     },
+     "belief": [
+      0.4260202338341039,
+      0.19086886348337462,
+      0.3031109026825215
+     ],
+     "ignorance": 0.08,
+     "theta": 1.0,
+     "pattern": "两中一高",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R078",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 2,
+      "x3_resource": 1,
+      "x3_revisit": 2
+     },
+     "belief": [
+      0.27854549853437216,
+      0.34304186279275106,
+      0.2705126386728768
+     ],
+     "ignorance": 0.1079,
+     "theta": 1.0,
+     "pattern": "一中两高",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R079",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 2,
+      "x3_resource": 2,
+      "x3_revisit": 0
+     },
+     "belief": [
+      0.10334775567674777,
+      0.6098440231766226,
+      0.15680822114662982
+     ],
+     "ignorance": 0.13,
+     "theta": 0.75,
+     "pattern": "一低两高",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R080",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 2,
+      "x3_resource": 2,
+      "x3_revisit": 1
+     },
+     "belief": [
+      0.017400740714413596,
+      0.73300586384053,
+      0.13779339544505634
+     ],
+     "ignorance": 0.1118,
+     "theta": 1.0,
+     "pattern": "一中两高",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R081",
+     "group": "X₃ 资源使用组",
+     "antecedent": {
+      "x3_content": 2,
+      "x3_resource": 2,
+      "x3_revisit": 2
+     },
+     "belief": [
+      0.30382925780769837,
+      0.33145194768116765,
+      0.265318794511134
+     ],
+     "ignorance": 0.0994,
+     "theta": 1.0,
+     "pattern": "全高",
+     "contradictory": false
+    }
+   ]
+  },
+  "X4": {
+   "features": [
+    "x4_forum",
+    "x4_forum_ratio",
+    "x4_forum_days"
+   ],
+   "delta": [
+    0.4,
+    0.3,
+    0.3
+   ],
+   "rules": [
+    {
+     "rule_id": "R082",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 0,
+      "x4_forum_ratio": 0,
+      "x4_forum_days": 0
+     },
+     "belief": [
+      0.13660500447224908,
+      0.004603065651741639,
+      0.7787919298760093
+     ],
+     "ignorance": 0.08,
+     "theta": 1.0,
+     "pattern": "全低",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R083",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 0,
+      "x4_forum_ratio": 0,
+      "x4_forum_days": 1
+     },
+     "belief": [
+      0.06992957027257045,
+      0.4254842269994343,
+      0.41458620272799523
+     ],
+     "ignorance": 0.09,
+     "theta": 1.0,
+     "pattern": "两低一中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R084",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 0,
+      "x4_forum_ratio": 0,
+      "x4_forum_days": 2
+     },
+     "belief": [
+      0.5990843898701756,
+      0.10897450338930992,
+      0.15194110674051448
+     ],
+     "ignorance": 0.14,
+     "theta": 0.75,
+     "pattern": "两低一高",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R085",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 0,
+      "x4_forum_ratio": 1,
+      "x4_forum_days": 0
+     },
+     "belief": [
+      0.701289534946047,
+      0.1403318754629345,
+      0.06837858959101854
+     ],
+     "ignorance": 0.09,
+     "theta": 1.0,
+     "pattern": "两低一中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R086",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 0,
+      "x4_forum_ratio": 1,
+      "x4_forum_days": 1
+     },
+     "belief": [
+      0.15228087513615704,
+      0.5148707525636019,
+      0.22284837230024113
+     ],
+     "ignorance": 0.11,
+     "theta": 1.0,
+     "pattern": "一低两中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R087",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 0,
+      "x4_forum_ratio": 1,
+      "x4_forum_days": 2
+     },
+     "belief": [
+      0.36857479931826137,
+      0.0446371124983155,
+      0.41678808818342294
+     ],
+     "ignorance": 0.17,
+     "theta": 0.75,
+     "pattern": "三态混合",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R088",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 0,
+      "x4_forum_ratio": 2,
+      "x4_forum_days": 0
+     },
+     "belief": [
+      0.721977483009382,
+      0.02363292851803816,
+      0.11438958847257988
+     ],
+     "ignorance": 0.14,
+     "theta": 0.75,
+     "pattern": "两低一高",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R089",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 0,
+      "x4_forum_ratio": 2,
+      "x4_forum_days": 1
+     },
+     "belief": [
+      0.3751779513092583,
+      0.2413518530073866,
+      0.213470195683355
+     ],
+     "ignorance": 0.17,
+     "theta": 0.75,
+     "pattern": "三态混合",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R090",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 0,
+      "x4_forum_ratio": 2,
+      "x4_forum_days": 2
+     },
+     "belief": [
+      0.519895014063366,
+      0.19105141052034624,
+      0.1490535754162878
+     ],
+     "ignorance": 0.14,
+     "theta": 0.75,
+     "pattern": "一低两高",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R091",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 1,
+      "x4_forum_ratio": 0,
+      "x4_forum_days": 0
+     },
+     "belief": [
+      0.2826136290311424,
+      0.2832878080959792,
+      0.3440985628728785
+     ],
+     "ignorance": 0.09,
+     "theta": 1.0,
+     "pattern": "两低一中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R092",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 1,
+      "x4_forum_ratio": 0,
+      "x4_forum_days": 1
+     },
+     "belief": [
+      0.5641089552981937,
+      0.16524256328541345,
+      0.16064848141639287
+     ],
+     "ignorance": 0.11,
+     "theta": 1.0,
+     "pattern": "一低两中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R093",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 1,
+      "x4_forum_ratio": 0,
+      "x4_forum_days": 2
+     },
+     "belief": [
+      0.344136972847887,
+      0.22564549801483932,
+      0.26021752913727353
+     ],
+     "ignorance": 0.17,
+     "theta": 0.75,
+     "pattern": "三态混合",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R094",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 1,
+      "x4_forum_ratio": 1,
+      "x4_forum_days": 0
+     },
+     "belief": [
+      0.3359620789933184,
+      0.4668059254061432,
+      0.08723199560053835
+     ],
+     "ignorance": 0.11,
+     "theta": 1.0,
+     "pattern": "一低两中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R095",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 1,
+      "x4_forum_ratio": 1,
+      "x4_forum_days": 1
+     },
+     "belief": [
+      0.29247734688105614,
+      0.061295605652688906,
+      0.5362270474662549
+     ],
+     "ignorance": 0.11,
+     "theta": 1.0,
+     "pattern": "全中",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R096",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 1,
+      "x4_forum_ratio": 1,
+      "x4_forum_days": 2
+     },
+     "belief": [
+      0.023043656112003517,
+      0.39447256919943285,
+      0.4924837746885636
+     ],
+     "ignorance": 0.09,
+     "theta": 1.0,
+     "pattern": "两中一高",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R097",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 1,
+      "x4_forum_ratio": 2,
+      "x4_forum_days": 0
+     },
+     "belief": [
+      0.22201311637657772,
+      0.5876188576251311,
+      0.020368025998291114
+     ],
+     "ignorance": 0.17,
+     "theta": 0.75,
+     "pattern": "三态混合",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R098",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 1,
+      "x4_forum_ratio": 2,
+      "x4_forum_days": 1
+     },
+     "belief": [
+      0.015644889801668026,
+      0.7107993777393219,
+      0.18355573245901016
+     ],
+     "ignorance": 0.09,
+     "theta": 1.0,
+     "pattern": "两中一高",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R099",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 1,
+      "x4_forum_ratio": 2,
+      "x4_forum_days": 2
+     },
+     "belief": [
+      0.05391063765153374,
+      0.29304265868324225,
+      0.5830467036652238
+     ],
+     "ignorance": 0.07,
+     "theta": 1.0,
+     "pattern": "一中两高",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R100",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 2,
+      "x4_forum_ratio": 0,
+      "x4_forum_days": 0
+     },
+     "belief": [
+      0.15990340610088496,
+      0.641420777233969,
+      0.05867581666514608
+     ],
+     "ignorance": 0.14,
+     "theta": 0.75,
+     "pattern": "两低一高",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R101",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 2,
+      "x4_forum_ratio": 0,
+      "x4_forum_days": 1
+     },
+     "belief": [
+      0.027720095564710532,
+      0.39591576917146976,
+      0.4063641352638196
+     ],
+     "ignorance": 0.17,
+     "theta": 0.75,
+     "pattern": "三态混合",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R102",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 2,
+      "x4_forum_ratio": 0,
+      "x4_forum_days": 2
+     },
+     "belief": [
+      0.14462029644838453,
+      0.18459405399908602,
+      0.5307856495525296
+     ],
+     "ignorance": 0.14,
+     "theta": 0.75,
+     "pattern": "一低两高",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R103",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 2,
+      "x4_forum_ratio": 1,
+      "x4_forum_days": 0
+     },
+     "belief": [
+      0.22310491463302293,
+      0.11980776401757424,
+      0.48708732134940286
+     ],
+     "ignorance": 0.17,
+     "theta": 0.75,
+     "pattern": "三态混合",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R104",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 2,
+      "x4_forum_ratio": 1,
+      "x4_forum_days": 1
+     },
+     "belief": [
+      0.29463150081952394,
+      0.5391525588451092,
+      0.07621594033536702
+     ],
+     "ignorance": 0.09,
+     "theta": 1.0,
+     "pattern": "两中一高",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R105",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 2,
+      "x4_forum_ratio": 1,
+      "x4_forum_days": 2
+     },
+     "belief": [
+      0.004663345468324892,
+      0.5970255230758769,
+      0.3283111314557982
+     ],
+     "ignorance": 0.07,
+     "theta": 1.0,
+     "pattern": "一中两高",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R106",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 2,
+      "x4_forum_ratio": 2,
+      "x4_forum_days": 0
+     },
+     "belief": [
+      0.5369980929961672,
+      0.23717074692716744,
+      0.08583116007666534
+     ],
+     "ignorance": 0.14,
+     "theta": 0.75,
+     "pattern": "一低两高",
+     "contradictory": true
+    },
+    {
+     "rule_id": "R107",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 2,
+      "x4_forum_ratio": 2,
+      "x4_forum_days": 1
+     },
+     "belief": [
+      0.12607386933092,
+      0.21343681613401333,
+      0.5904893145350666
+     ],
+     "ignorance": 0.07,
+     "theta": 1.0,
+     "pattern": "一中两高",
+     "contradictory": false
+    },
+    {
+     "rule_id": "R108",
+     "group": "X₄ 社交互动组",
+     "antecedent": {
+      "x4_forum": 2,
+      "x4_forum_ratio": 2,
+      "x4_forum_days": 2
+     },
+     "belief": [
+      0.42632682580426795,
+      0.3670082729049012,
+      0.11166490129083081
+     ],
+     "ignorance": 0.095,
+     "theta": 1.0,
+     "pattern": "全高",
+     "contradictory": false
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,2819 @@
+{
+ "meta": {
+  "model": "deepseek-v4-pro",
+  "model_version": "DeepSeek-V4-Pro (API snapshot, 2026-12-25)",
+  "provider": "deepseek",
+  "base_url": "https://api.deepseek.com",
+  "temperature": 1.0,
+  "max_tokens": 32000,
+  "generated_at": "2026-12-25T12:55:51",
+  "generator": "code/p2_llm_alt.py",
+  "mock": false,
+  "bands": {
+   "x1_clicks_wk": [
+    0.0,
+    44.75,
+    191.0
+   ],
+   "x1_active_wk": [
+    0.0,
+    2.75,
+    7.0
+   ],
+   "x1_coverage": [
+    0.0,
+    0.0762331838565022,
+    0.1698113207547169
+   ],
+   "x2_score": [
+    0.0,
+    62.0,
+    90.0
+   ],
+   "x2_tma": [
+    0.0,
+    47.0,
+    90.0
+   ],
+   "x2_rank": [
+    0.0,
+    0.1545319465081723,
+    0.8398230088495575
+   ],
+   "x3_content": [
+    0.0,
+    50.0,
+    288.0
+   ],
+   "x3_resource": [
+    0.0,
+    7.0,
+    28.0
+   ],
+   "x3_revisit": [
+    0.0,
+    6.5,
+    18.7
+   ],
+   "x4_forum": [
+    0.0,
+    24.0,
+    210.0
+   ],
+   "x4_forum_ratio": [
+    0.0,
+    0.1336842105263158,
+    0.4784798127906632
+   ],
+   "x4_forum_days": [
+    0.0,
+    3.0,
+    20.0
+   ]
+  },
+  "calls": {
+   "X1": {
+    "prompt": "请为「X₁ 行为投入组」（behavioural engagement）编写学生学业风险诊断的置信规则（IF–THEN–WITH）。\n\n【本组指标及教育定义】（括号内为全样本参考分位 P10 / P50 / P90）\n- 每周 VLE 点击次数（x1_clicks_wk，Weekly clicks）：每周的在线学习平台点击事件数；参考分位 P10=0，P50=44.8，P90=191\n- 活跃周数（x1_active_wk，Active weeks）：至少有一次点击的学习周数；参考分位 P10=0，P50=2.8，P90=7\n- 资源覆盖率（x1_coverage，Resource coverage）：已访问资源占全部可用资源的比例；参考分位 P10=0，P50=0.076，P90=0.17\n\n参考状态定义（三项指标均为正向指标：数值越高，学业状态越安全）：\n- 低：最低约 10%（≤ P10）\n- 中：中间约 80%（P10–P90，P50 为中位）\n- 高：最高约 10%（≥ P90）\n\n【输出学业状态】N = 正常，M = 轻度预警，S = 重度预警\n\n【规则格式】\nIF 指标1 is 低/中/高 AND 指标2 is 低/中/高 AND 指标3 is 低/中/高,\nTHEN 学业风险 is (N, β_N), (M, β_M), (S, β_S), WITH 规则权重 θ\n\n【硬性约束】\n1. 每条规则的前件固定为本组三条指标，按上面给出的顺序，各取 低/中/高 之一；\n2. β_N + β_M + β_S + β_D = 1，其中 β_D 为无知度（ignorance），所有 β ∈ [0, 1]；\n3. 规则必须符合教育学常识（如“低投入 + 低成绩 + 低排名”不能判为正常）；方向相互矛盾的组合应显式给出较大的 β_D；\n4. 必须覆盖 3×3×3 = 27 种前件组合，不重不漏；规则权重 θ 统一取 1.0（后续由数据校准）；\n5. 每条规则给出 pattern（语义模式名，如 全低 / 两低一中 / 三态混合 / 全高）与 rationale（一句不超过 25 字的中文理由）。\n\n【输出 JSON 格式】（只输出这一个 JSON 对象，共 27 条规则）\n{\"rules\": [{\"levels\": [0, 0, 0], \"belief\": {\"N\": 0.08, \"M\": 0.28, \"S\": 0.55}, \"ignorance\": 0.09, \"theta\": 1.0, \"pattern\": \"全低\", \"rationale\": \"三项均为最低档，风险指向明确\"}, ...]}\nlevels 的 0 / 1 / 2 分别对应 低 / 中 / 高，顺序与上面三项指标一致。",
+    "prompt_sha1": "e8b3e96e83",
+    "tag": "v4pro__X1",
+    "model": "deepseek-v4-pro",
+    "base_url": "https://api.deepseek.com",
+    "temperature": 1.0,
+    "max_tokens": 32000,
+    "called_at": "2026-12-25T12:48:48",
+    "response_model": "deepseek-v4-pro",
+    "usage": {
+     "prompt_tokens": 819,
+     "completion_tokens": 7196,
+     "total_tokens": 8015,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 5028,
+      "safety_tokens": 0
+     },
+     "prompt_cache_hit_tokens": 0,
+     "prompt_cache_miss_tokens": 819
+    },
+    "latency": 70.39,
+    "n_parsed": 27
+   },
+   "X2": {
+    "prompt": "请为「X₂ 学业成绩组」（academic performance）编写学生学业风险诊断的置信规则（IF–THEN–WITH）。\n\n【本组指标及教育定义】（括号内为全样本参考分位 P10 / P50 / P90）\n- 平均成绩（x2_score，Average grade）：已提交考核的平均分；参考分位 P10=0，P50=62，P90=90\n- TMA 平均分（x2_tma，TMA average）：导师批改作业（TMA）的平均得分；参考分位 P10=0，P50=47，P90=90\n- 同届排名百分位（x2_rank，Cohort rank）：加权成绩在同一课程批次内的百分位（0=最差，1=最好）；参考分位 P10=0，P50=0.155，P90=0.84\n\n参考状态定义（三项指标均为正向指标：数值越高，学业状态越安全）：\n- 低：最低约 10%（≤ P10）\n- 中：中间约 80%（P10–P90，P50 为中位）\n- 高：最高约 10%（≥ P90）\n\n【输出学业状态】N = 正常，M = 轻度预警，S = 重度预警\n\n【规则格式】\nIF 指标1 is 低/中/高 AND 指标2 is 低/中/高 AND 指标3 is 低/中/高,\nTHEN 学业风险 is (N, β_N), (M, β_M), (S, β_S), WITH 规则权重 θ\n\n【硬性约束】\n1. 每条规则的前件固定为本组三条指标，按上面给出的顺序，各取 低/中/高 之一；\n2. β_N + β_M + β_S + β_D = 1，其中 β_D 为无知度（ignorance），所有 β ∈ [0, 1]；\n3. 规则必须符合教育学常识（如“低投入 + 低成绩 + 低排名”不能判为正常）；方向相互矛盾的组合应显式给出较大的 β_D；\n4. 必须覆盖 3×3×3 = 27 种前件组合，不重不漏；规则权重 θ 统一取 1.0（后续由数据校准）；\n5. 每条规则给出 pattern（语义模式名，如 全低 / 两低一中 / 三态混合 / 全高）与 rationale（一句不超过 25 字的中文理由）。\n\n【输出 JSON 格式】（只输出这一个 JSON 对象，共 27 条规则）\n{\"rules\": [{\"levels\": [0, 0, 0], \"belief\": {\"N\": 0.08, \"M\": 0.28, \"S\": 0.55}, \"ignorance\": 0.09, \"theta\": 1.0, \"pattern\": \"全低\", \"rationale\": \"三项均为最低档，风险指向明确\"}, ...]}\nlevels 的 0 / 1 / 2 分别对应 低 / 中 / 高，顺序与上面三项指标一致。",
+    "prompt_sha1": "0c7c34abba",
+    "tag": "v4pro__X2",
+    "model": "deepseek-v4-pro",
+    "base_url": "https://api.deepseek.com",
+    "temperature": 1.0,
+    "max_tokens": 32000,
+    "called_at": "2026-12-25T12:49:59",
+    "response_model": "deepseek-v4-pro",
+    "usage": {
+     "prompt_tokens": 823,
+     "completion_tokens": 11123,
+     "total_tokens": 11946,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 8977,
+      "safety_tokens": 0
+     },
+     "prompt_cache_hit_tokens": 0,
+     "prompt_cache_miss_tokens": 823
+    },
+    "latency": 113.05,
+    "n_parsed": 27
+   },
+   "X3": {
+    "prompt": "请为「X₃ 资源使用组」（resource use）编写学生学业风险诊断的置信规则（IF–THEN–WITH）。\n\n【本组指标及教育定义】（括号内为全样本参考分位 P10 / P50 / P90）\n- 内容页访问次数（x3_content，Content views）：对内容页面的访问次数；参考分位 P10=0，P50=50，P90=288\n- 资源类型数（x3_resource，Resource types）：访问过的不同资源类型数；参考分位 P10=0，P50=7，P90=28\n- 重复访问深度（x3_revisit，Revisit depth）：对同一资源的重复访问次数；参考分位 P10=0，P50=6.5，P90=18.7\n\n参考状态定义（三项指标均为正向指标：数值越高，学业状态越安全）：\n- 低：最低约 10%（≤ P10）\n- 中：中间约 80%（P10–P90，P50 为中位）\n- 高：最高约 10%（≥ P90）\n\n【输出学业状态】N = 正常，M = 轻度预警，S = 重度预警\n\n【规则格式】\nIF 指标1 is 低/中/高 AND 指标2 is 低/中/高 AND 指标3 is 低/中/高,\nTHEN 学业风险 is (N, β_N), (M, β_M), (S, β_S), WITH 规则权重 θ\n\n【硬性约束】\n1. 每条规则的前件固定为本组三条指标，按上面给出的顺序，各取 低/中/高 之一；\n2. β_N + β_M + β_S + β_D = 1，其中 β_D 为无知度（ignorance），所有 β ∈ [0, 1]；\n3. 规则必须符合教育学常识（如“低投入 + 低成绩 + 低排名”不能判为正常）；方向相互矛盾的组合应显式给出较大的 β_D；\n4. 必须覆盖 3×3×3 = 27 种前件组合，不重不漏；规则权重 θ 统一取 1.0（后续由数据校准）；\n5. 每条规则给出 pattern（语义模式名，如 全低 / 两低一中 / 三态混合 / 全高）与 rationale（一句不超过 25 字的中文理由）。\n\n【输出 JSON 格式】（只输出这一个 JSON 对象，共 27 条规则）\n{\"rules\": [{\"levels\": [0, 0, 0], \"belief\": {\"N\": 0.08, \"M\": 0.28, \"S\": 0.55}, \"ignorance\": 0.09, \"theta\": 1.0, \"pattern\": \"全低\", \"rationale\": \"三项均为最低档，风险指向明确\"}, ...]}\nlevels 的 0 / 1 / 2 分别对应 低 / 中 / 高，顺序与上面三项指标一致。",
+    "prompt_sha1": "4f48b05b25",
+    "tag": "v4pro__X3",
+    "model": "deepseek-v4-pro",
+    "base_url": "https://api.deepseek.com",
+    "temperature": 1.0,
+    "max_tokens": 32000,
+    "called_at": "2026-12-25T12:51:54",
+    "response_model": "deepseek-v4-pro",
+    "usage": {
+     "prompt_tokens": 805,
+     "completion_tokens": 12119,
+     "total_tokens": 12924,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 9950,
+      "safety_tokens": 0
+     },
+     "prompt_cache_hit_tokens": 0,
+     "prompt_cache_miss_tokens": 805
+    },
+    "latency": 118.07,
+    "n_parsed": 27
+   },
+   "X4": {
+    "prompt": "请为「X₄ 社交互动组」（social interaction）编写学生学业风险诊断的置信规则（IF–THEN–WITH）。\n\n【本组指标及教育定义】（括号内为全样本参考分位 P10 / P50 / P90）\n- 论坛发帖数（x4_forum，Forum posts）：论坛主题帖与回帖数；参考分位 P10=0，P50=24，P90=210\n- 论坛点击占比（x4_forum_ratio，Forum click ratio）：论坛活动占全部点击的比例；参考分位 P10=0，P50=0.134，P90=0.478\n- 论坛活跃天数（x4_forum_days，Active forum days）：有论坛活动的天数；参考分位 P10=0，P50=3，P90=20\n\n参考状态定义（三项指标均为正向指标：数值越高，学业状态越安全）：\n- 低：最低约 10%（≤ P10）\n- 中：中间约 80%（P10–P90，P50 为中位）\n- 高：最高约 10%（≥ P90）\n\n【输出学业状态】N = 正常，M = 轻度预警，S = 重度预警\n\n【规则格式】\nIF 指标1 is 低/中/高 AND 指标2 is 低/中/高 AND 指标3 is 低/中/高,\nTHEN 学业风险 is (N, β_N), (M, β_M), (S, β_S), WITH 规则权重 θ\n\n【硬性约束】\n1. 每条规则的前件固定为本组三条指标，按上面给出的顺序，各取 低/中/高 之一；\n2. β_N + β_M + β_S + β_D = 1，其中 β_D 为无知度（ignorance），所有 β ∈ [0, 1]；\n3. 规则必须符合教育学常识（如“低投入 + 低成绩 + 低排名”不能判为正常）；方向相互矛盾的组合应显式给出较大的 β_D；\n4. 必须覆盖 3×3×3 = 27 种前件组合，不重不漏；规则权重 θ 统一取 1.0（后续由数据校准）；\n5. 每条规则给出 pattern（语义模式名，如 全低 / 两低一中 / 三态混合 / 全高）与 rationale（一句不超过 25 字的中文理由）。\n\n【输出 JSON 格式】（只输出这一个 JSON 对象，共 27 条规则）\n{\"rules\": [{\"levels\": [0, 0, 0], \"belief\": {\"N\": 0.08, \"M\": 0.28, \"S\": 0.55}, \"ignorance\": 0.09, \"theta\": 1.0, \"pattern\": \"全低\", \"rationale\": \"三项均为最低档，风险指向明确\"}, ...]}\nlevels 的 0 / 1 / 2 分别对应 低 / 中 / 高，顺序与上面三项指标一致。",
+    "prompt_sha1": "88b0ece2e1",
+    "tag": "v4pro__X4",
+    "model": "deepseek-v4-pro",
+    "base_url": "https://api.deepseek.com",
+    "temperature": 1.0,
+    "max_tokens": 32000,
+    "called_at": "2026-12-25T12:53:53",
+    "response_model": "deepseek-v4-pro",
+    "usage": {
+     "prompt_tokens": 811,
+     "completion_tokens": 11882,
+     "total_tokens": 12693,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 10059,
+      "safety_tokens": 0
+     },
+     "prompt_cache_hit_tokens": 0,
+     "prompt_cache_miss_tokens": 811
+    },
+    "latency": 117.37,
+    "n_parsed": 27
+   }
+  }
+ },
+ "states": [
+  "N",
+  "M",
+  "S"
+ ],
+ "levels": [
+  "低",
+  "中",
+  "高"
+ ],
+ "prior_config": {
+  "X₁ 行为投入组": {
+   "delta": {
+    "x1_clicks_wk": 0.4,
+    "x1_active_wk": 0.35,
+    "x1_coverage": 0.25
+   }
+  },
+  "X₂ 学业成绩组": {
+   "delta": {
+    "x2_score": 0.4,
+    "x2_tma": 0.35,
+    "x2_rank": 0.25
+   }
+  },
+  "X₃ 资源使用组": {
+   "delta": {
+    "x3_content": 0.45,
+    "x3_resource": 0.3,
+    "x3_revisit": 0.25
+   }
+  },
+  "X₄ 社交互动组": {
+   "delta": {
+    "x4_forum": 0.4,
+    "x4_forum_ratio": 0.3,
+    "x4_forum_days": 0.3
+   }
+  }
+ },
+ "rules": [
+  {
+   "rule_id": "R001",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 0,
+    "x1_active_wk": 0,
+    "x1_coverage": 0
+   },
+   "levels": [
+    0,
+    0,
+    0
+   ],
+   "text": "IF x1_clicks_wk is 低 AND x1_active_wk is 低 AND x1_coverage is 低",
+   "belief": {
+    "N": 0.02,
+    "M": 0.08,
+    "S": 0.85
+   },
+   "ignorance": 0.05,
+   "theta": 1.0,
+   "pattern": "全低",
+   "rationale": "三项均为最低档，风险指向明确"
+  },
+  {
+   "rule_id": "R002",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 0,
+    "x1_active_wk": 0,
+    "x1_coverage": 1
+   },
+   "levels": [
+    0,
+    0,
+    1
+   ],
+   "text": "IF x1_clicks_wk is 低 AND x1_active_wk is 低 AND x1_coverage is 中",
+   "belief": {
+    "N": 0.03,
+    "M": 0.22,
+    "S": 0.68
+   },
+   "ignorance": 0.07,
+   "theta": 1.0,
+   "pattern": "两低一中",
+   "rationale": "两项低一项中，风险仍偏高"
+  },
+  {
+   "rule_id": "R003",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 0,
+    "x1_active_wk": 0,
+    "x1_coverage": 2
+   },
+   "levels": [
+    0,
+    0,
+    2
+   ],
+   "text": "IF x1_clicks_wk is 低 AND x1_active_wk is 低 AND x1_coverage is 高",
+   "belief": {
+    "N": 0.08,
+    "M": 0.32,
+    "S": 0.4
+   },
+   "ignorance": 0.2,
+   "theta": 1.0,
+   "pattern": "两低一高",
+   "rationale": "低高矛盾，无知度较高"
+  },
+  {
+   "rule_id": "R004",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 0,
+    "x1_active_wk": 1,
+    "x1_coverage": 0
+   },
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "text": "IF x1_clicks_wk is 低 AND x1_active_wk is 中 AND x1_coverage is 低",
+   "belief": {
+    "N": 0.03,
+    "M": 0.22,
+    "S": 0.68
+   },
+   "ignorance": 0.07,
+   "theta": 1.0,
+   "pattern": "两低一中",
+   "rationale": "两项低一项中，风险仍偏高"
+  },
+  {
+   "rule_id": "R005",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 0,
+    "x1_active_wk": 1,
+    "x1_coverage": 1
+   },
+   "levels": [
+    0,
+    1,
+    1
+   ],
+   "text": "IF x1_clicks_wk is 低 AND x1_active_wk is 中 AND x1_coverage is 中",
+   "belief": {
+    "N": 0.35,
+    "M": 0.5,
+    "S": 0.1
+   },
+   "ignorance": 0.05,
+   "theta": 1.0,
+   "pattern": "两中一低",
+   "rationale": "两项中一项低，轻度预警为主"
+  },
+  {
+   "rule_id": "R006",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 0,
+    "x1_active_wk": 1,
+    "x1_coverage": 2
+   },
+   "levels": [
+    0,
+    1,
+    2
+   ],
+   "text": "IF x1_clicks_wk is 低 AND x1_active_wk is 中 AND x1_coverage is 高",
+   "belief": {
+    "N": 0.25,
+    "M": 0.4,
+    "S": 0.15
+   },
+   "ignorance": 0.2,
+   "theta": 1.0,
+   "pattern": "三态混合",
+   "rationale": "低中高各一，方向矛盾较大"
+  },
+  {
+   "rule_id": "R007",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 0,
+    "x1_active_wk": 2,
+    "x1_coverage": 0
+   },
+   "levels": [
+    0,
+    2,
+    0
+   ],
+   "text": "IF x1_clicks_wk is 低 AND x1_active_wk is 高 AND x1_coverage is 低",
+   "belief": {
+    "N": 0.08,
+    "M": 0.32,
+    "S": 0.4
+   },
+   "ignorance": 0.2,
+   "theta": 1.0,
+   "pattern": "两低一高",
+   "rationale": "低高矛盾，无知度较高"
+  },
+  {
+   "rule_id": "R008",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 0,
+    "x1_active_wk": 2,
+    "x1_coverage": 1
+   },
+   "levels": [
+    0,
+    2,
+    1
+   ],
+   "text": "IF x1_clicks_wk is 低 AND x1_active_wk is 高 AND x1_coverage is 中",
+   "belief": {
+    "N": 0.25,
+    "M": 0.4,
+    "S": 0.15
+   },
+   "ignorance": 0.2,
+   "theta": 1.0,
+   "pattern": "三态混合",
+   "rationale": "低中高各一，方向矛盾较大"
+  },
+  {
+   "rule_id": "R009",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 0,
+    "x1_active_wk": 2,
+    "x1_coverage": 2
+   },
+   "levels": [
+    0,
+    2,
+    2
+   ],
+   "text": "IF x1_clicks_wk is 低 AND x1_active_wk is 高 AND x1_coverage is 高",
+   "belief": {
+    "N": 0.45,
+    "M": 0.25,
+    "S": 0.1
+   },
+   "ignorance": 0.2,
+   "theta": 1.0,
+   "pattern": "两高一低",
+   "rationale": "高低矛盾，无知度较高"
+  },
+  {
+   "rule_id": "R010",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 1,
+    "x1_active_wk": 0,
+    "x1_coverage": 0
+   },
+   "levels": [
+    1,
+    0,
+    0
+   ],
+   "text": "IF x1_clicks_wk is 中 AND x1_active_wk is 低 AND x1_coverage is 低",
+   "belief": {
+    "N": 0.03,
+    "M": 0.22,
+    "S": 0.68
+   },
+   "ignorance": 0.07,
+   "theta": 1.0,
+   "pattern": "两低一中",
+   "rationale": "两项低一项中，风险仍偏高"
+  },
+  {
+   "rule_id": "R011",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 1,
+    "x1_active_wk": 0,
+    "x1_coverage": 1
+   },
+   "levels": [
+    1,
+    0,
+    1
+   ],
+   "text": "IF x1_clicks_wk is 中 AND x1_active_wk is 低 AND x1_coverage is 中",
+   "belief": {
+    "N": 0.35,
+    "M": 0.5,
+    "S": 0.1
+   },
+   "ignorance": 0.05,
+   "theta": 1.0,
+   "pattern": "两中一低",
+   "rationale": "两项中一项低，轻度预警为主"
+  },
+  {
+   "rule_id": "R012",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 1,
+    "x1_active_wk": 0,
+    "x1_coverage": 2
+   },
+   "levels": [
+    1,
+    0,
+    2
+   ],
+   "text": "IF x1_clicks_wk is 中 AND x1_active_wk is 低 AND x1_coverage is 高",
+   "belief": {
+    "N": 0.25,
+    "M": 0.4,
+    "S": 0.15
+   },
+   "ignorance": 0.2,
+   "theta": 1.0,
+   "pattern": "三态混合",
+   "rationale": "低中高各一，方向矛盾较大"
+  },
+  {
+   "rule_id": "R013",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 1,
+    "x1_active_wk": 1,
+    "x1_coverage": 0
+   },
+   "levels": [
+    1,
+    1,
+    0
+   ],
+   "text": "IF x1_clicks_wk is 中 AND x1_active_wk is 中 AND x1_coverage is 低",
+   "belief": {
+    "N": 0.35,
+    "M": 0.5,
+    "S": 0.1
+   },
+   "ignorance": 0.05,
+   "theta": 1.0,
+   "pattern": "两中一低",
+   "rationale": "两项中一项低，轻度预警为主"
+  },
+  {
+   "rule_id": "R014",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 1,
+    "x1_active_wk": 1,
+    "x1_coverage": 1
+   },
+   "levels": [
+    1,
+    1,
+    1
+   ],
+   "text": "IF x1_clicks_wk is 中 AND x1_active_wk is 中 AND x1_coverage is 中",
+   "belief": {
+    "N": 0.55,
+    "M": 0.35,
+    "S": 0.05
+   },
+   "ignorance": 0.05,
+   "theta": 1.0,
+   "pattern": "全中",
+   "rationale": "三项均为中等，学业状态中等偏好"
+  },
+  {
+   "rule_id": "R015",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 1,
+    "x1_active_wk": 1,
+    "x1_coverage": 2
+   },
+   "levels": [
+    1,
+    1,
+    2
+   ],
+   "text": "IF x1_clicks_wk is 中 AND x1_active_wk is 中 AND x1_coverage is 高",
+   "belief": {
+    "N": 0.68,
+    "M": 0.25,
+    "S": 0.02
+   },
+   "ignorance": 0.05,
+   "theta": 1.0,
+   "pattern": "两中一高",
+   "rationale": "两项中一项高，正常概率较大"
+  },
+  {
+   "rule_id": "R016",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 1,
+    "x1_active_wk": 2,
+    "x1_coverage": 0
+   },
+   "levels": [
+    1,
+    2,
+    0
+   ],
+   "text": "IF x1_clicks_wk is 中 AND x1_active_wk is 高 AND x1_coverage is 低",
+   "belief": {
+    "N": 0.25,
+    "M": 0.4,
+    "S": 0.15
+   },
+   "ignorance": 0.2,
+   "theta": 1.0,
+   "pattern": "三态混合",
+   "rationale": "低中高各一，方向矛盾较大"
+  },
+  {
+   "rule_id": "R017",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 1,
+    "x1_active_wk": 2,
+    "x1_coverage": 1
+   },
+   "levels": [
+    1,
+    2,
+    1
+   ],
+   "text": "IF x1_clicks_wk is 中 AND x1_active_wk is 高 AND x1_coverage is 中",
+   "belief": {
+    "N": 0.68,
+    "M": 0.25,
+    "S": 0.02
+   },
+   "ignorance": 0.05,
+   "theta": 1.0,
+   "pattern": "两中一高",
+   "rationale": "两项中一项高，正常概率较大"
+  },
+  {
+   "rule_id": "R018",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 1,
+    "x1_active_wk": 2,
+    "x1_coverage": 2
+   },
+   "levels": [
+    1,
+    2,
+    2
+   ],
+   "text": "IF x1_clicks_wk is 中 AND x1_active_wk is 高 AND x1_coverage is 高",
+   "belief": {
+    "N": 0.78,
+    "M": 0.17,
+    "S": 0.02
+   },
+   "ignorance": 0.03,
+   "theta": 1.0,
+   "pattern": "两高一中",
+   "rationale": "两项高一项中，学业状态安全"
+  },
+  {
+   "rule_id": "R019",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 2,
+    "x1_active_wk": 0,
+    "x1_coverage": 0
+   },
+   "levels": [
+    2,
+    0,
+    0
+   ],
+   "text": "IF x1_clicks_wk is 高 AND x1_active_wk is 低 AND x1_coverage is 低",
+   "belief": {
+    "N": 0.08,
+    "M": 0.32,
+    "S": 0.4
+   },
+   "ignorance": 0.2,
+   "theta": 1.0,
+   "pattern": "两低一高",
+   "rationale": "低高矛盾，无知度较高"
+  },
+  {
+   "rule_id": "R020",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 2,
+    "x1_active_wk": 0,
+    "x1_coverage": 1
+   },
+   "levels": [
+    2,
+    0,
+    1
+   ],
+   "text": "IF x1_clicks_wk is 高 AND x1_active_wk is 低 AND x1_coverage is 中",
+   "belief": {
+    "N": 0.25,
+    "M": 0.4,
+    "S": 0.15
+   },
+   "ignorance": 0.2,
+   "theta": 1.0,
+   "pattern": "三态混合",
+   "rationale": "低中高各一，方向矛盾较大"
+  },
+  {
+   "rule_id": "R021",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 2,
+    "x1_active_wk": 0,
+    "x1_coverage": 2
+   },
+   "levels": [
+    2,
+    0,
+    2
+   ],
+   "text": "IF x1_clicks_wk is 高 AND x1_active_wk is 低 AND x1_coverage is 高",
+   "belief": {
+    "N": 0.45,
+    "M": 0.25,
+    "S": 0.1
+   },
+   "ignorance": 0.2,
+   "theta": 1.0,
+   "pattern": "两高一低",
+   "rationale": "高低矛盾，无知度较高"
+  },
+  {
+   "rule_id": "R022",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 2,
+    "x1_active_wk": 1,
+    "x1_coverage": 0
+   },
+   "levels": [
+    2,
+    1,
+    0
+   ],
+   "text": "IF x1_clicks_wk is 高 AND x1_active_wk is 中 AND x1_coverage is 低",
+   "belief": {
+    "N": 0.25,
+    "M": 0.4,
+    "S": 0.15
+   },
+   "ignorance": 0.2,
+   "theta": 1.0,
+   "pattern": "三态混合",
+   "rationale": "低中高各一，方向矛盾较大"
+  },
+  {
+   "rule_id": "R023",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 2,
+    "x1_active_wk": 1,
+    "x1_coverage": 1
+   },
+   "levels": [
+    2,
+    1,
+    1
+   ],
+   "text": "IF x1_clicks_wk is 高 AND x1_active_wk is 中 AND x1_coverage is 中",
+   "belief": {
+    "N": 0.68,
+    "M": 0.25,
+    "S": 0.02
+   },
+   "ignorance": 0.05,
+   "theta": 1.0,
+   "pattern": "两中一高",
+   "rationale": "两项中一项高，正常概率较大"
+  },
+  {
+   "rule_id": "R024",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 2,
+    "x1_active_wk": 1,
+    "x1_coverage": 2
+   },
+   "levels": [
+    2,
+    1,
+    2
+   ],
+   "text": "IF x1_clicks_wk is 高 AND x1_active_wk is 中 AND x1_coverage is 高",
+   "belief": {
+    "N": 0.78,
+    "M": 0.17,
+    "S": 0.02
+   },
+   "ignorance": 0.03,
+   "theta": 1.0,
+   "pattern": "两高一中",
+   "rationale": "两项高一项中，学业状态安全"
+  },
+  {
+   "rule_id": "R025",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 2,
+    "x1_active_wk": 2,
+    "x1_coverage": 0
+   },
+   "levels": [
+    2,
+    2,
+    0
+   ],
+   "text": "IF x1_clicks_wk is 高 AND x1_active_wk is 高 AND x1_coverage is 低",
+   "belief": {
+    "N": 0.45,
+    "M": 0.25,
+    "S": 0.1
+   },
+   "ignorance": 0.2,
+   "theta": 1.0,
+   "pattern": "两高一低",
+   "rationale": "高低矛盾，无知度较高"
+  },
+  {
+   "rule_id": "R026",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 2,
+    "x1_active_wk": 2,
+    "x1_coverage": 1
+   },
+   "levels": [
+    2,
+    2,
+    1
+   ],
+   "text": "IF x1_clicks_wk is 高 AND x1_active_wk is 高 AND x1_coverage is 中",
+   "belief": {
+    "N": 0.78,
+    "M": 0.17,
+    "S": 0.02
+   },
+   "ignorance": 0.03,
+   "theta": 1.0,
+   "pattern": "两高一中",
+   "rationale": "两项高一项中，学业状态安全"
+  },
+  {
+   "rule_id": "R027",
+   "group": "X₁ 行为投入组",
+   "antecedent": {
+    "x1_clicks_wk": 2,
+    "x1_active_wk": 2,
+    "x1_coverage": 2
+   },
+   "levels": [
+    2,
+    2,
+    2
+   ],
+   "text": "IF x1_clicks_wk is 高 AND x1_active_wk is 高 AND x1_coverage is 高",
+   "belief": {
+    "N": 0.9,
+    "M": 0.06,
+    "S": 0.01
+   },
+   "ignorance": 0.03,
+   "theta": 1.0,
+   "pattern": "全高",
+   "rationale": "三项均为最高档，风险很低"
+  },
+  {
+   "rule_id": "R028",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 0,
+    "x2_tma": 0,
+    "x2_rank": 0
+   },
+   "levels": [
+    0,
+    0,
+    0
+   ],
+   "text": "IF x2_score is 低 AND x2_tma is 低 AND x2_rank is 低",
+   "belief": {
+    "N": 0.05,
+    "M": 0.2,
+    "S": 0.7
+   },
+   "ignorance": 0.05,
+   "theta": 1.0,
+   "pattern": "全低",
+   "rationale": "三项均为最低档，风险指向明确"
+  },
+  {
+   "rule_id": "R029",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 0,
+    "x2_tma": 0,
+    "x2_rank": 1
+   },
+   "levels": [
+    0,
+    0,
+    1
+   ],
+   "text": "IF x2_score is 低 AND x2_tma is 低 AND x2_rank is 中",
+   "belief": {
+    "N": 0.05,
+    "M": 0.3,
+    "S": 0.6
+   },
+   "ignorance": 0.05,
+   "theta": 1.0,
+   "pattern": "两低一中",
+   "rationale": "成绩作业双低，排名中等仍预警"
+  },
+  {
+   "rule_id": "R030",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 0,
+    "x2_tma": 0,
+    "x2_rank": 2
+   },
+   "levels": [
+    0,
+    0,
+    2
+   ],
+   "text": "IF x2_score is 低 AND x2_tma is 低 AND x2_rank is 高",
+   "belief": {
+    "N": 0.1,
+    "M": 0.35,
+    "S": 0.4
+   },
+   "ignorance": 0.15,
+   "theta": 1.0,
+   "pattern": "两低一高",
+   "rationale": "成绩与排名矛盾，不确定性较高"
+  },
+  {
+   "rule_id": "R031",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 0,
+    "x2_tma": 1,
+    "x2_rank": 0
+   },
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "text": "IF x2_score is 低 AND x2_tma is 中 AND x2_rank is 低",
+   "belief": {
+    "N": 0.05,
+    "M": 0.25,
+    "S": 0.65
+   },
+   "ignorance": 0.05,
+   "theta": 1.0,
+   "pattern": "两低一中",
+   "rationale": "成绩和排名均低，风险显著"
+  },
+  {
+   "rule_id": "R032",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 0,
+    "x2_tma": 1,
+    "x2_rank": 1
+   },
+   "levels": [
+    0,
+    1,
+    1
+   ],
+   "text": "IF x2_score is 低 AND x2_tma is 中 AND x2_rank is 中",
+   "belief": {
+    "N": 0.2,
+    "M": 0.55,
+    "S": 0.15
+   },
+   "ignorance": 0.1,
+   "theta": 1.0,
+   "pattern": "一低两中",
+   "rationale": "仅平均成绩低，轻度预警为主"
+  },
+  {
+   "rule_id": "R033",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 0,
+    "x2_tma": 1,
+    "x2_rank": 2
+   },
+   "levels": [
+    0,
+    1,
+    2
+   ],
+   "text": "IF x2_score is 低 AND x2_tma is 中 AND x2_rank is 高",
+   "belief": {
+    "N": 0.25,
+    "M": 0.45,
+    "S": 0.15
+   },
+   "ignorance": 0.15,
+   "theta": 1.0,
+   "pattern": "三态混合",
+   "rationale": "成绩与排名严重矛盾，不确定性大"
+  },
+  {
+   "rule_id": "R034",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 0,
+    "x2_tma": 2,
+    "x2_rank": 0
+   },
+   "levels": [
+    0,
+    2,
+    0
+   ],
+   "text": "IF x2_score is 低 AND x2_tma is 高 AND x2_rank is 低",
+   "belief": {
+    "N": 0.05,
+    "M": 0.3,
+    "S": 0.55
+   },
+   "ignorance": 0.1,
+   "theta": 1.0,
+   "pattern": "两低一高",
+   "rationale": "成绩排名双低，作业高但难抵消"
+  },
+  {
+   "rule_id": "R035",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 0,
+    "x2_tma": 2,
+    "x2_rank": 1
+   },
+   "levels": [
+    0,
+    2,
+    1
+   ],
+   "text": "IF x2_score is 低 AND x2_tma is 高 AND x2_rank is 中",
+   "belief": {
+    "N": 0.15,
+    "M": 0.6,
+    "S": 0.1
+   },
+   "ignorance": 0.15,
+   "theta": 1.0,
+   "pattern": "三态混合",
+   "rationale": "平均成绩低与作业高矛盾，中等预警"
+  },
+  {
+   "rule_id": "R036",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 0,
+    "x2_tma": 2,
+    "x2_rank": 2
+   },
+   "levels": [
+    0,
+    2,
+    2
+   ],
+   "text": "IF x2_score is 低 AND x2_tma is 高 AND x2_rank is 高",
+   "belief": {
+    "N": 0.2,
+    "M": 0.5,
+    "S": 0.1
+   },
+   "ignorance": 0.2,
+   "theta": 1.0,
+   "pattern": "一低两高",
+   "rationale": "成绩与其他指标矛盾，高度不确定"
+  },
+  {
+   "rule_id": "R037",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 1,
+    "x2_tma": 0,
+    "x2_rank": 0
+   },
+   "levels": [
+    1,
+    0,
+    0
+   ],
+   "text": "IF x2_score is 中 AND x2_tma is 低 AND x2_rank is 低",
+   "belief": {
+    "N": 0.05,
+    "M": 0.35,
+    "S": 0.55
+   },
+   "ignorance": 0.05,
+   "theta": 1.0,
+   "pattern": "两低一中",
+   "rationale": "作业和排名双低，预警明显"
+  },
+  {
+   "rule_id": "R038",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 1,
+    "x2_tma": 0,
+    "x2_rank": 1
+   },
+   "levels": [
+    1,
+    0,
+    1
+   ],
+   "text": "IF x2_score is 中 AND x2_tma is 低 AND x2_rank is 中",
+   "belief": {
+    "N": 0.25,
+    "M": 0.6,
+    "S": 0.05
+   },
+   "ignorance": 0.1,
+   "theta": 1.0,
+   "pattern": "一低两中",
+   "rationale": "仅作业分低，轻度预警"
+  },
+  {
+   "rule_id": "R039",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 1,
+    "x2_tma": 0,
+    "x2_rank": 2
+   },
+   "levels": [
+    1,
+    0,
+    2
+   ],
+   "text": "IF x2_score is 中 AND x2_tma is 低 AND x2_rank is 高",
+   "belief": {
+    "N": 0.3,
+    "M": 0.5,
+    "S": 0.05
+   },
+   "ignorance": 0.15,
+   "theta": 1.0,
+   "pattern": "三态混合",
+   "rationale": "作业低与排名高矛盾，不确定性较高"
+  },
+  {
+   "rule_id": "R040",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 1,
+    "x2_tma": 1,
+    "x2_rank": 0
+   },
+   "levels": [
+    1,
+    1,
+    0
+   ],
+   "text": "IF x2_score is 中 AND x2_tma is 中 AND x2_rank is 低",
+   "belief": {
+    "N": 0.1,
+    "M": 0.5,
+    "S": 0.3
+   },
+   "ignorance": 0.1,
+   "theta": 1.0,
+   "pattern": "一低两中",
+   "rationale": "排名过低，即使成绩中等仍需预警"
+  },
+  {
+   "rule_id": "R041",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 1,
+    "x2_tma": 1,
+    "x2_rank": 1
+   },
+   "levels": [
+    1,
+    1,
+    1
+   ],
+   "text": "IF x2_score is 中 AND x2_tma is 中 AND x2_rank is 中",
+   "belief": {
+    "N": 0.6,
+    "M": 0.3,
+    "S": 0.02
+   },
+   "ignorance": 0.08,
+   "theta": 1.0,
+   "pattern": "全中",
+   "rationale": "三项居中，整体正常但存在轻度风险"
+  },
+  {
+   "rule_id": "R042",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 1,
+    "x2_tma": 1,
+    "x2_rank": 2
+   },
+   "levels": [
+    1,
+    1,
+    2
+   ],
+   "text": "IF x2_score is 中 AND x2_tma is 中 AND x2_rank is 高",
+   "belief": {
+    "N": 0.7,
+    "M": 0.2,
+    "S": 0.02
+   },
+   "ignorance": 0.08,
+   "theta": 1.0,
+   "pattern": "两中一高",
+   "rationale": "排名靠前，整体状态良好"
+  },
+  {
+   "rule_id": "R043",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 1,
+    "x2_tma": 2,
+    "x2_rank": 0
+   },
+   "levels": [
+    1,
+    2,
+    0
+   ],
+   "text": "IF x2_score is 中 AND x2_tma is 高 AND x2_rank is 低",
+   "belief": {
+    "N": 0.1,
+    "M": 0.45,
+    "S": 0.3
+   },
+   "ignorance": 0.15,
+   "theta": 1.0,
+   "pattern": "三态混合",
+   "rationale": "作业高与排名低矛盾，风险中等"
+  },
+  {
+   "rule_id": "R044",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 1,
+    "x2_tma": 2,
+    "x2_rank": 1
+   },
+   "levels": [
+    1,
+    2,
+    1
+   ],
+   "text": "IF x2_score is 中 AND x2_tma is 高 AND x2_rank is 中",
+   "belief": {
+    "N": 0.75,
+    "M": 0.15,
+    "S": 0.02
+   },
+   "ignorance": 0.08,
+   "theta": 1.0,
+   "pattern": "两中一高",
+   "rationale": "作业突出，整体较安全"
+  },
+  {
+   "rule_id": "R045",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 1,
+    "x2_tma": 2,
+    "x2_rank": 2
+   },
+   "levels": [
+    1,
+    2,
+    2
+   ],
+   "text": "IF x2_score is 中 AND x2_tma is 高 AND x2_rank is 高",
+   "belief": {
+    "N": 0.85,
+    "M": 0.1,
+    "S": 0.01
+   },
+   "ignorance": 0.04,
+   "theta": 1.0,
+   "pattern": "两高一中",
+   "rationale": "普遍较高，学业风险低"
+  },
+  {
+   "rule_id": "R046",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 2,
+    "x2_tma": 0,
+    "x2_rank": 0
+   },
+   "levels": [
+    2,
+    0,
+    0
+   ],
+   "text": "IF x2_score is 高 AND x2_tma is 低 AND x2_rank is 低",
+   "belief": {
+    "N": 0.05,
+    "M": 0.35,
+    "S": 0.45
+   },
+   "ignorance": 0.15,
+   "theta": 1.0,
+   "pattern": "两低一高",
+   "rationale": "成绩与作业排名矛盾，预警偏重"
+  },
+  {
+   "rule_id": "R047",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 2,
+    "x2_tma": 0,
+    "x2_rank": 1
+   },
+   "levels": [
+    2,
+    0,
+    1
+   ],
+   "text": "IF x2_score is 高 AND x2_tma is 低 AND x2_rank is 中",
+   "belief": {
+    "N": 0.3,
+    "M": 0.5,
+    "S": 0.05
+   },
+   "ignorance": 0.15,
+   "theta": 1.0,
+   "pattern": "三态混合",
+   "rationale": "成绩高与作业低矛盾，中等预警"
+  },
+  {
+   "rule_id": "R048",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 2,
+    "x2_tma": 0,
+    "x2_rank": 2
+   },
+   "levels": [
+    2,
+    0,
+    2
+   ],
+   "text": "IF x2_score is 高 AND x2_tma is 低 AND x2_rank is 高",
+   "belief": {
+    "N": 0.4,
+    "M": 0.35,
+    "S": 0.05
+   },
+   "ignorance": 0.2,
+   "theta": 1.0,
+   "pattern": "两高一低",
+   "rationale": "作业分低与其他指标矛盾，不确定"
+  },
+  {
+   "rule_id": "R049",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 2,
+    "x2_tma": 1,
+    "x2_rank": 0
+   },
+   "levels": [
+    2,
+    1,
+    0
+   ],
+   "text": "IF x2_score is 高 AND x2_tma is 中 AND x2_rank is 低",
+   "belief": {
+    "N": 0.1,
+    "M": 0.45,
+    "S": 0.3
+   },
+   "ignorance": 0.15,
+   "theta": 1.0,
+   "pattern": "三态混合",
+   "rationale": "成绩高与排名低矛盾，排名低需预警"
+  },
+  {
+   "rule_id": "R050",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 2,
+    "x2_tma": 1,
+    "x2_rank": 1
+   },
+   "levels": [
+    2,
+    1,
+    1
+   ],
+   "text": "IF x2_score is 高 AND x2_tma is 中 AND x2_rank is 中",
+   "belief": {
+    "N": 0.8,
+    "M": 0.12,
+    "S": 0.02
+   },
+   "ignorance": 0.06,
+   "theta": 1.0,
+   "pattern": "两中一高",
+   "rationale": "整体良好，正常为主"
+  },
+  {
+   "rule_id": "R051",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 2,
+    "x2_tma": 1,
+    "x2_rank": 2
+   },
+   "levels": [
+    2,
+    1,
+    2
+   ],
+   "text": "IF x2_score is 高 AND x2_tma is 中 AND x2_rank is 高",
+   "belief": {
+    "N": 0.88,
+    "M": 0.08,
+    "S": 0.01
+   },
+   "ignorance": 0.03,
+   "theta": 1.0,
+   "pattern": "两高一中",
+   "rationale": "学业表现优秀，风险很低"
+  },
+  {
+   "rule_id": "R052",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 2,
+    "x2_tma": 2,
+    "x2_rank": 0
+   },
+   "levels": [
+    2,
+    2,
+    0
+   ],
+   "text": "IF x2_score is 高 AND x2_tma is 高 AND x2_rank is 低",
+   "belief": {
+    "N": 0.15,
+    "M": 0.4,
+    "S": 0.3
+   },
+   "ignorance": 0.15,
+   "theta": 1.0,
+   "pattern": "两高一低",
+   "rationale": "排名低与成绩高矛盾，存在风险"
+  },
+  {
+   "rule_id": "R053",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 2,
+    "x2_tma": 2,
+    "x2_rank": 1
+   },
+   "levels": [
+    2,
+    2,
+    1
+   ],
+   "text": "IF x2_score is 高 AND x2_tma is 高 AND x2_rank is 中",
+   "belief": {
+    "N": 0.85,
+    "M": 0.1,
+    "S": 0.01
+   },
+   "ignorance": 0.04,
+   "theta": 1.0,
+   "pattern": "两高一中",
+   "rationale": "成绩作业优秀，排名中上"
+  },
+  {
+   "rule_id": "R054",
+   "group": "X₂ 学业成绩组",
+   "antecedent": {
+    "x2_score": 2,
+    "x2_tma": 2,
+    "x2_rank": 2
+   },
+   "levels": [
+    2,
+    2,
+    2
+   ],
+   "text": "IF x2_score is 高 AND x2_tma is 高 AND x2_rank is 高",
+   "belief": {
+    "N": 0.9,
+    "M": 0.05,
+    "S": 0.01
+   },
+   "ignorance": 0.04,
+   "theta": 1.0,
+   "pattern": "全高",
+   "rationale": "三项均为最高档，学业安全"
+  },
+  {
+   "rule_id": "R055",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 0,
+    "x3_resource": 0,
+    "x3_revisit": 0
+   },
+   "levels": [
+    0,
+    0,
+    0
+   ],
+   "text": "IF x3_content is 低 AND x3_resource is 低 AND x3_revisit is 低",
+   "belief": {
+    "N": 0.03,
+    "M": 0.22,
+    "S": 0.7
+   },
+   "ignorance": 0.05,
+   "theta": 1.0,
+   "pattern": "全低",
+   "rationale": "三项均为最低档，风险指向明确"
+  },
+  {
+   "rule_id": "R056",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 0,
+    "x3_resource": 0,
+    "x3_revisit": 1
+   },
+   "levels": [
+    0,
+    0,
+    1
+   ],
+   "text": "IF x3_content is 低 AND x3_resource is 低 AND x3_revisit is 中",
+   "belief": {
+    "N": 0.07,
+    "M": 0.32,
+    "S": 0.55
+   },
+   "ignorance": 0.06,
+   "theta": 1.0,
+   "pattern": "两低一中",
+   "rationale": "内容与资源低，重复访问中等，预警显著"
+  },
+  {
+   "rule_id": "R057",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 0,
+    "x3_resource": 0,
+    "x3_revisit": 2
+   },
+   "levels": [
+    0,
+    0,
+    2
+   ],
+   "text": "IF x3_content is 低 AND x3_resource is 低 AND x3_revisit is 高",
+   "belief": {
+    "N": 0.05,
+    "M": 0.3,
+    "S": 0.45
+   },
+   "ignorance": 0.2,
+   "theta": 1.0,
+   "pattern": "两低一高",
+   "rationale": "重复深度高但内容与资源低，矛盾较大"
+  },
+  {
+   "rule_id": "R058",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 0,
+    "x3_resource": 1,
+    "x3_revisit": 0
+   },
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "text": "IF x3_content is 低 AND x3_resource is 中 AND x3_revisit is 低",
+   "belief": {
+    "N": 0.07,
+    "M": 0.34,
+    "S": 0.53
+   },
+   "ignorance": 0.06,
+   "theta": 1.0,
+   "pattern": "两低一中",
+   "rationale": "内容与重复低，资源中等，风险偏高"
+  },
+  {
+   "rule_id": "R059",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 0,
+    "x3_resource": 1,
+    "x3_revisit": 1
+   },
+   "levels": [
+    0,
+    1,
+    1
+   ],
+   "text": "IF x3_content is 低 AND x3_resource is 中 AND x3_revisit is 中",
+   "belief": {
+    "N": 0.15,
+    "M": 0.5,
+    "S": 0.25
+   },
+   "ignorance": 0.1,
+   "theta": 1.0,
+   "pattern": "一低两中",
+   "rationale": "内容低，其余中等，轻度预警为主"
+  },
+  {
+   "rule_id": "R060",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 0,
+    "x3_resource": 1,
+    "x3_revisit": 2
+   },
+   "levels": [
+    0,
+    1,
+    2
+   ],
+   "text": "IF x3_content is 低 AND x3_resource is 中 AND x3_revisit is 高",
+   "belief": {
+    "N": 0.2,
+    "M": 0.4,
+    "S": 0.15
+   },
+   "ignorance": 0.25,
+   "theta": 1.0,
+   "pattern": "三态混合",
+   "rationale": "低中高并存，方向不一致需谨慎"
+  },
+  {
+   "rule_id": "R061",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 0,
+    "x3_resource": 2,
+    "x3_revisit": 0
+   },
+   "levels": [
+    0,
+    2,
+    0
+   ],
+   "text": "IF x3_content is 低 AND x3_resource is 高 AND x3_revisit is 低",
+   "belief": {
+    "N": 0.07,
+    "M": 0.3,
+    "S": 0.43
+   },
+   "ignorance": 0.2,
+   "theta": 1.0,
+   "pattern": "两低一高",
+   "rationale": "资源高但内容与重复低，矛盾大"
+  },
+  {
+   "rule_id": "R062",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 0,
+    "x3_resource": 2,
+    "x3_revisit": 1
+   },
+   "levels": [
+    0,
+    2,
+    1
+   ],
+   "text": "IF x3_content is 低 AND x3_resource is 高 AND x3_revisit is 中",
+   "belief": {
+    "N": 0.2,
+    "M": 0.37,
+    "S": 0.18
+   },
+   "ignorance": 0.25,
+   "theta": 1.0,
+   "pattern": "三态混合",
+   "rationale": "低高中间杂，数据可能异常"
+  },
+  {
+   "rule_id": "R063",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 0,
+    "x3_resource": 2,
+    "x3_revisit": 2
+   },
+   "levels": [
+    0,
+    2,
+    2
+   ],
+   "text": "IF x3_content is 低 AND x3_resource is 高 AND x3_revisit is 高",
+   "belief": {
+    "N": 0.55,
+    "M": 0.25,
+    "S": 0.08
+   },
+   "ignorance": 0.12,
+   "theta": 1.0,
+   "pattern": "一低两高",
+   "rationale": "内容低但资源与重复高，总体尚可"
+  },
+  {
+   "rule_id": "R064",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 1,
+    "x3_resource": 0,
+    "x3_revisit": 0
+   },
+   "levels": [
+    1,
+    0,
+    0
+   ],
+   "text": "IF x3_content is 中 AND x3_resource is 低 AND x3_revisit is 低",
+   "belief": {
+    "N": 0.08,
+    "M": 0.34,
+    "S": 0.52
+   },
+   "ignorance": 0.06,
+   "theta": 1.0,
+   "pattern": "两低一中",
+   "rationale": "内容中等但资源与重复低，风险仍高"
+  },
+  {
+   "rule_id": "R065",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 1,
+    "x3_resource": 0,
+    "x3_revisit": 1
+   },
+   "levels": [
+    1,
+    0,
+    1
+   ],
+   "text": "IF x3_content is 中 AND x3_resource is 低 AND x3_revisit is 中",
+   "belief": {
+    "N": 0.15,
+    "M": 0.48,
+    "S": 0.27
+   },
+   "ignorance": 0.1,
+   "theta": 1.0,
+   "pattern": "一低两中",
+   "rationale": "资源低，内容与重复中等，有预警"
+  },
+  {
+   "rule_id": "R066",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 1,
+    "x3_resource": 0,
+    "x3_revisit": 2
+   },
+   "levels": [
+    1,
+    0,
+    2
+   ],
+   "text": "IF x3_content is 中 AND x3_resource is 低 AND x3_revisit is 高",
+   "belief": {
+    "N": 0.25,
+    "M": 0.38,
+    "S": 0.12
+   },
+   "ignorance": 0.25,
+   "theta": 1.0,
+   "pattern": "三态混合",
+   "rationale": "中低高混合，存在矛盾"
+  },
+  {
+   "rule_id": "R067",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 1,
+    "x3_resource": 1,
+    "x3_revisit": 0
+   },
+   "levels": [
+    1,
+    1,
+    0
+   ],
+   "text": "IF x3_content is 中 AND x3_resource is 中 AND x3_revisit is 低",
+   "belief": {
+    "N": 0.16,
+    "M": 0.48,
+    "S": 0.26
+   },
+   "ignorance": 0.1,
+   "theta": 1.0,
+   "pattern": "一低两中",
+   "rationale": "重复低，内容与资源中等，有预警"
+  },
+  {
+   "rule_id": "R068",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 1,
+    "x3_resource": 1,
+    "x3_revisit": 1
+   },
+   "levels": [
+    1,
+    1,
+    1
+   ],
+   "text": "IF x3_content is 中 AND x3_resource is 中 AND x3_revisit is 中",
+   "belief": {
+    "N": 0.45,
+    "M": 0.4,
+    "S": 0.1
+   },
+   "ignorance": 0.05,
+   "theta": 1.0,
+   "pattern": "全中",
+   "rationale": "三项均为中等，状态均衡"
+  },
+  {
+   "rule_id": "R069",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 1,
+    "x3_resource": 1,
+    "x3_revisit": 2
+   },
+   "levels": [
+    1,
+    1,
+    2
+   ],
+   "text": "IF x3_content is 中 AND x3_resource is 中 AND x3_revisit is 高",
+   "belief": {
+    "N": 0.62,
+    "M": 0.28,
+    "S": 0.05
+   },
+   "ignorance": 0.05,
+   "theta": 1.0,
+   "pattern": "两中一高",
+   "rationale": "重复高，其余中等，状态偏安全"
+  },
+  {
+   "rule_id": "R070",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 1,
+    "x3_resource": 2,
+    "x3_revisit": 0
+   },
+   "levels": [
+    1,
+    2,
+    0
+   ],
+   "text": "IF x3_content is 中 AND x3_resource is 高 AND x3_revisit is 低",
+   "belief": {
+    "N": 0.25,
+    "M": 0.35,
+    "S": 0.15
+   },
+   "ignorance": 0.25,
+   "theta": 1.0,
+   "pattern": "三态混合",
+   "rationale": "中高低混合，方向不一致"
+  },
+  {
+   "rule_id": "R071",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 1,
+    "x3_resource": 2,
+    "x3_revisit": 1
+   },
+   "levels": [
+    1,
+    2,
+    1
+   ],
+   "text": "IF x3_content is 中 AND x3_resource is 高 AND x3_revisit is 中",
+   "belief": {
+    "N": 0.6,
+    "M": 0.28,
+    "S": 0.05
+   },
+   "ignorance": 0.07,
+   "theta": 1.0,
+   "pattern": "两中一高",
+   "rationale": "资源高，其余中等，偏正常"
+  },
+  {
+   "rule_id": "R072",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 1,
+    "x3_resource": 2,
+    "x3_revisit": 2
+   },
+   "levels": [
+    1,
+    2,
+    2
+   ],
+   "text": "IF x3_content is 中 AND x3_resource is 高 AND x3_revisit is 高",
+   "belief": {
+    "N": 0.78,
+    "M": 0.15,
+    "S": 0.02
+   },
+   "ignorance": 0.05,
+   "theta": 1.0,
+   "pattern": "两高一中",
+   "rationale": "内容中，其余高，状态良好"
+  },
+  {
+   "rule_id": "R073",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 2,
+    "x3_resource": 0,
+    "x3_revisit": 0
+   },
+   "levels": [
+    2,
+    0,
+    0
+   ],
+   "text": "IF x3_content is 高 AND x3_resource is 低 AND x3_revisit is 低",
+   "belief": {
+    "N": 0.1,
+    "M": 0.3,
+    "S": 0.4
+   },
+   "ignorance": 0.2,
+   "theta": 1.0,
+   "pattern": "两低一高",
+   "rationale": "内容高但资源与重复低，矛盾较大"
+  },
+  {
+   "rule_id": "R074",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 2,
+    "x3_resource": 0,
+    "x3_revisit": 1
+   },
+   "levels": [
+    2,
+    0,
+    1
+   ],
+   "text": "IF x3_content is 高 AND x3_resource is 低 AND x3_revisit is 中",
+   "belief": {
+    "N": 0.3,
+    "M": 0.35,
+    "S": 0.1
+   },
+   "ignorance": 0.25,
+   "theta": 1.0,
+   "pattern": "三态混合",
+   "rationale": "高低中混合，矛盾明显"
+  },
+  {
+   "rule_id": "R075",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 2,
+    "x3_resource": 0,
+    "x3_revisit": 2
+   },
+   "levels": [
+    2,
+    0,
+    2
+   ],
+   "text": "IF x3_content is 高 AND x3_resource is 低 AND x3_revisit is 高",
+   "belief": {
+    "N": 0.5,
+    "M": 0.28,
+    "S": 0.08
+   },
+   "ignorance": 0.14,
+   "theta": 1.0,
+   "pattern": "一低两高",
+   "rationale": "资源低但内容与重复高，总体尚可"
+  },
+  {
+   "rule_id": "R076",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 2,
+    "x3_resource": 1,
+    "x3_revisit": 0
+   },
+   "levels": [
+    2,
+    1,
+    0
+   ],
+   "text": "IF x3_content is 高 AND x3_resource is 中 AND x3_revisit is 低",
+   "belief": {
+    "N": 0.3,
+    "M": 0.35,
+    "S": 0.1
+   },
+   "ignorance": 0.25,
+   "theta": 1.0,
+   "pattern": "三态混合",
+   "rationale": "高中低混合，矛盾明显"
+  },
+  {
+   "rule_id": "R077",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 2,
+    "x3_resource": 1,
+    "x3_revisit": 1
+   },
+   "levels": [
+    2,
+    1,
+    1
+   ],
+   "text": "IF x3_content is 高 AND x3_resource is 中 AND x3_revisit is 中",
+   "belief": {
+    "N": 0.63,
+    "M": 0.27,
+    "S": 0.04
+   },
+   "ignorance": 0.06,
+   "theta": 1.0,
+   "pattern": "两中一高",
+   "rationale": "内容高，其余中等，偏正常"
+  },
+  {
+   "rule_id": "R078",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 2,
+    "x3_resource": 1,
+    "x3_revisit": 2
+   },
+   "levels": [
+    2,
+    1,
+    2
+   ],
+   "text": "IF x3_content is 高 AND x3_resource is 中 AND x3_revisit is 高",
+   "belief": {
+    "N": 0.76,
+    "M": 0.16,
+    "S": 0.03
+   },
+   "ignorance": 0.05,
+   "theta": 1.0,
+   "pattern": "两高一中",
+   "rationale": "资源中，其余高，状态良好"
+  },
+  {
+   "rule_id": "R079",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 2,
+    "x3_resource": 2,
+    "x3_revisit": 0
+   },
+   "levels": [
+    2,
+    2,
+    0
+   ],
+   "text": "IF x3_content is 高 AND x3_resource is 高 AND x3_revisit is 低",
+   "belief": {
+    "N": 0.55,
+    "M": 0.25,
+    "S": 0.07
+   },
+   "ignorance": 0.13,
+   "theta": 1.0,
+   "pattern": "一低两高",
+   "rationale": "重复低但内容与资源高，总体尚可"
+  },
+  {
+   "rule_id": "R080",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 2,
+    "x3_resource": 2,
+    "x3_revisit": 1
+   },
+   "levels": [
+    2,
+    2,
+    1
+   ],
+   "text": "IF x3_content is 高 AND x3_resource is 高 AND x3_revisit is 中",
+   "belief": {
+    "N": 0.77,
+    "M": 0.16,
+    "S": 0.02
+   },
+   "ignorance": 0.05,
+   "theta": 1.0,
+   "pattern": "两高一中",
+   "rationale": "重复中，其余高，状态良好"
+  },
+  {
+   "rule_id": "R081",
+   "group": "X₃ 资源使用组",
+   "antecedent": {
+    "x3_content": 2,
+    "x3_resource": 2,
+    "x3_revisit": 2
+   },
+   "levels": [
+    2,
+    2,
+    2
+   ],
+   "text": "IF x3_content is 高 AND x3_resource is 高 AND x3_revisit is 高",
+   "belief": {
+    "N": 0.92,
+    "M": 0.05,
+    "S": 0.01
+   },
+   "ignorance": 0.02,
+   "theta": 1.0,
+   "pattern": "全高",
+   "rationale": "三项均高，强烈正常信号"
+  },
+  {
+   "rule_id": "R082",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 0,
+    "x4_forum_ratio": 0,
+    "x4_forum_days": 0
+   },
+   "levels": [
+    0,
+    0,
+    0
+   ],
+   "text": "IF x4_forum is 低 AND x4_forum_ratio is 低 AND x4_forum_days is 低",
+   "belief": {
+    "N": 0.03,
+    "M": 0.15,
+    "S": 0.72
+   },
+   "ignorance": 0.1,
+   "theta": 1.0,
+   "pattern": "全低",
+   "rationale": "三项全低，社交投入极低，学业风险很高。"
+  },
+  {
+   "rule_id": "R083",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 0,
+    "x4_forum_ratio": 0,
+    "x4_forum_days": 1
+   },
+   "levels": [
+    0,
+    0,
+    1
+   ],
+   "text": "IF x4_forum is 低 AND x4_forum_ratio is 低 AND x4_forum_days is 中",
+   "belief": {
+    "N": 0.06,
+    "M": 0.26,
+    "S": 0.6
+   },
+   "ignorance": 0.08,
+   "theta": 1.0,
+   "pattern": "两低一中",
+   "rationale": "发帖和点击占比低，活跃天数中，风险偏高。"
+  },
+  {
+   "rule_id": "R084",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 0,
+    "x4_forum_ratio": 0,
+    "x4_forum_days": 2
+   },
+   "levels": [
+    0,
+    0,
+    2
+   ],
+   "text": "IF x4_forum is 低 AND x4_forum_ratio is 低 AND x4_forum_days is 高",
+   "belief": {
+    "N": 0.2,
+    "M": 0.35,
+    "S": 0.25
+   },
+   "ignorance": 0.2,
+   "theta": 1.0,
+   "pattern": "两低一高",
+   "rationale": "发帖和点击占比低，活跃天数高，存在矛盾。"
+  },
+  {
+   "rule_id": "R085",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 0,
+    "x4_forum_ratio": 1,
+    "x4_forum_days": 0
+   },
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "text": "IF x4_forum is 低 AND x4_forum_ratio is 中 AND x4_forum_days is 低",
+   "belief": {
+    "N": 0.06,
+    "M": 0.26,
+    "S": 0.6
+   },
+   "ignorance": 0.08,
+   "theta": 1.0,
+   "pattern": "两低一中",
+   "rationale": "发帖和活跃天数低，点击占比中，风险偏高。"
+  },
+  {
+   "rule_id": "R086",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 0,
+    "x4_forum_ratio": 1,
+    "x4_forum_days": 1
+   },
+   "levels": [
+    0,
+    1,
+    1
+   ],
+   "text": "IF x4_forum is 低 AND x4_forum_ratio is 中 AND x4_forum_days is 中",
+   "belief": {
+    "N": 0.3,
+    "M": 0.45,
+    "S": 0.15
+   },
+   "ignorance": 0.1,
+   "theta": 1.0,
+   "pattern": "一低两中",
+   "rationale": "发帖数低，但点击占比和天数中，需关注。"
+  },
+  {
+   "rule_id": "R087",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 0,
+    "x4_forum_ratio": 1,
+    "x4_forum_days": 2
+   },
+   "levels": [
+    0,
+    1,
+    2
+   ],
+   "text": "IF x4_forum is 低 AND x4_forum_ratio is 中 AND x4_forum_days is 高",
+   "belief": {
+    "N": 0.25,
+    "M": 0.35,
+    "S": 0.15
+   },
+   "ignorance": 0.25,
+   "theta": 1.0,
+   "pattern": "三态混合",
+   "rationale": "发帖低，点击占比中，活跃天数高，状态矛盾。"
+  },
+  {
+   "rule_id": "R088",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 0,
+    "x4_forum_ratio": 2,
+    "x4_forum_days": 0
+   },
+   "levels": [
+    0,
+    2,
+    0
+   ],
+   "text": "IF x4_forum is 低 AND x4_forum_ratio is 高 AND x4_forum_days is 低",
+   "belief": {
+    "N": 0.2,
+    "M": 0.35,
+    "S": 0.25
+   },
+   "ignorance": 0.2,
+   "theta": 1.0,
+   "pattern": "两低一高",
+   "rationale": "发帖和活跃天数低，点击占比高，方向不一致。"
+  },
+  {
+   "rule_id": "R089",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 0,
+    "x4_forum_ratio": 2,
+    "x4_forum_days": 1
+   },
+   "levels": [
+    0,
+    2,
+    1
+   ],
+   "text": "IF x4_forum is 低 AND x4_forum_ratio is 高 AND x4_forum_days is 中",
+   "belief": {
+    "N": 0.25,
+    "M": 0.35,
+    "S": 0.15
+   },
+   "ignorance": 0.25,
+   "theta": 1.0,
+   "pattern": "三态混合",
+   "rationale": "发帖低，点击占比高，活跃天数中，需综合判断。"
+  },
+  {
+   "rule_id": "R090",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 0,
+    "x4_forum_ratio": 2,
+    "x4_forum_days": 2
+   },
+   "levels": [
+    0,
+    2,
+    2
+   ],
+   "text": "IF x4_forum is 低 AND x4_forum_ratio is 高 AND x4_forum_days is 高",
+   "belief": {
+    "N": 0.55,
+    "M": 0.25,
+    "S": 0.05
+   },
+   "ignorance": 0.15,
+   "theta": 1.0,
+   "pattern": "一低两高",
+   "rationale": "点击占比和天数高，但发帖低，整体风险较低。"
+  },
+  {
+   "rule_id": "R091",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 1,
+    "x4_forum_ratio": 0,
+    "x4_forum_days": 0
+   },
+   "levels": [
+    1,
+    0,
+    0
+   ],
+   "text": "IF x4_forum is 中 AND x4_forum_ratio is 低 AND x4_forum_days is 低",
+   "belief": {
+    "N": 0.06,
+    "M": 0.26,
+    "S": 0.6
+   },
+   "ignorance": 0.08,
+   "theta": 1.0,
+   "pattern": "两低一中",
+   "rationale": "发帖数中，点击占比和天数低，风险偏高。"
+  },
+  {
+   "rule_id": "R092",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 1,
+    "x4_forum_ratio": 0,
+    "x4_forum_days": 1
+   },
+   "levels": [
+    1,
+    0,
+    1
+   ],
+   "text": "IF x4_forum is 中 AND x4_forum_ratio is 低 AND x4_forum_days is 中",
+   "belief": {
+    "N": 0.3,
+    "M": 0.45,
+    "S": 0.15
+   },
+   "ignorance": 0.1,
+   "theta": 1.0,
+   "pattern": "一低两中",
+   "rationale": "点击占比低，但发帖数和天数中，需轻度关注。"
+  },
+  {
+   "rule_id": "R093",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 1,
+    "x4_forum_ratio": 0,
+    "x4_forum_days": 2
+   },
+   "levels": [
+    1,
+    0,
+    2
+   ],
+   "text": "IF x4_forum is 中 AND x4_forum_ratio is 低 AND x4_forum_days is 高",
+   "belief": {
+    "N": 0.25,
+    "M": 0.35,
+    "S": 0.15
+   },
+   "ignorance": 0.25,
+   "theta": 1.0,
+   "pattern": "三态混合",
+   "rationale": "点击占比低，发帖数中，活跃天数高，状态混合。"
+  },
+  {
+   "rule_id": "R094",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 1,
+    "x4_forum_ratio": 1,
+    "x4_forum_days": 0
+   },
+   "levels": [
+    1,
+    1,
+    0
+   ],
+   "text": "IF x4_forum is 中 AND x4_forum_ratio is 中 AND x4_forum_days is 低",
+   "belief": {
+    "N": 0.3,
+    "M": 0.45,
+    "S": 0.15
+   },
+   "ignorance": 0.1,
+   "theta": 1.0,
+   "pattern": "一低两中",
+   "rationale": "活跃天数低，但发帖数和点击占比中，风险中等。"
+  },
+  {
+   "rule_id": "R095",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 1,
+    "x4_forum_ratio": 1,
+    "x4_forum_days": 1
+   },
+   "levels": [
+    1,
+    1,
+    1
+   ],
+   "text": "IF x4_forum is 中 AND x4_forum_ratio is 中 AND x4_forum_days is 中",
+   "belief": {
+    "N": 0.65,
+    "M": 0.22,
+    "S": 0.03
+   },
+   "ignorance": 0.1,
+   "theta": 1.0,
+   "pattern": "全中",
+   "rationale": "三项均处中等，社交投入一般，状态正常。"
+  },
+  {
+   "rule_id": "R096",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 1,
+    "x4_forum_ratio": 1,
+    "x4_forum_days": 2
+   },
+   "levels": [
+    1,
+    1,
+    2
+   ],
+   "text": "IF x4_forum is 中 AND x4_forum_ratio is 中 AND x4_forum_days is 高",
+   "belief": {
+    "N": 0.7,
+    "M": 0.15,
+    "S": 0.02
+   },
+   "ignorance": 0.13,
+   "theta": 1.0,
+   "pattern": "两中一高",
+   "rationale": "活跃天数高，其余中等，学业态势良好。"
+  },
+  {
+   "rule_id": "R097",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 1,
+    "x4_forum_ratio": 2,
+    "x4_forum_days": 0
+   },
+   "levels": [
+    1,
+    2,
+    0
+   ],
+   "text": "IF x4_forum is 中 AND x4_forum_ratio is 高 AND x4_forum_days is 低",
+   "belief": {
+    "N": 0.25,
+    "M": 0.35,
+    "S": 0.15
+   },
+   "ignorance": 0.25,
+   "theta": 1.0,
+   "pattern": "三态混合",
+   "rationale": "活跃天数低，发帖数中，点击占比高，需综合。"
+  },
+  {
+   "rule_id": "R098",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 1,
+    "x4_forum_ratio": 2,
+    "x4_forum_days": 1
+   },
+   "levels": [
+    1,
+    2,
+    1
+   ],
+   "text": "IF x4_forum is 中 AND x4_forum_ratio is 高 AND x4_forum_days is 中",
+   "belief": {
+    "N": 0.7,
+    "M": 0.15,
+    "S": 0.02
+   },
+   "ignorance": 0.13,
+   "theta": 1.0,
+   "pattern": "两中一高",
+   "rationale": "点击占比高，其余中等，社交投入尚可。"
+  },
+  {
+   "rule_id": "R099",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 1,
+    "x4_forum_ratio": 2,
+    "x4_forum_days": 2
+   },
+   "levels": [
+    1,
+    2,
+    2
+   ],
+   "text": "IF x4_forum is 中 AND x4_forum_ratio is 高 AND x4_forum_days is 高",
+   "belief": {
+    "N": 0.75,
+    "M": 0.1,
+    "S": 0.01
+   },
+   "ignorance": 0.14,
+   "theta": 1.0,
+   "pattern": "两高一中",
+   "rationale": "点击占比和天数高，发帖数中等，态势良好。"
+  },
+  {
+   "rule_id": "R100",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 2,
+    "x4_forum_ratio": 0,
+    "x4_forum_days": 0
+   },
+   "levels": [
+    2,
+    0,
+    0
+   ],
+   "text": "IF x4_forum is 高 AND x4_forum_ratio is 低 AND x4_forum_days is 低",
+   "belief": {
+    "N": 0.2,
+    "M": 0.35,
+    "S": 0.25
+   },
+   "ignorance": 0.2,
+   "theta": 1.0,
+   "pattern": "两低一高",
+   "rationale": "点击占比和天数低，发帖数高，方向矛盾。"
+  },
+  {
+   "rule_id": "R101",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 2,
+    "x4_forum_ratio": 0,
+    "x4_forum_days": 1
+   },
+   "levels": [
+    2,
+    0,
+    1
+   ],
+   "text": "IF x4_forum is 高 AND x4_forum_ratio is 低 AND x4_forum_days is 中",
+   "belief": {
+    "N": 0.25,
+    "M": 0.35,
+    "S": 0.15
+   },
+   "ignorance": 0.25,
+   "theta": 1.0,
+   "pattern": "三态混合",
+   "rationale": "发帖高，点击占比低，天数中，状态不确定。"
+  },
+  {
+   "rule_id": "R102",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 2,
+    "x4_forum_ratio": 0,
+    "x4_forum_days": 2
+   },
+   "levels": [
+    2,
+    0,
+    2
+   ],
+   "text": "IF x4_forum is 高 AND x4_forum_ratio is 低 AND x4_forum_days is 高",
+   "belief": {
+    "N": 0.55,
+    "M": 0.25,
+    "S": 0.05
+   },
+   "ignorance": 0.15,
+   "theta": 1.0,
+   "pattern": "一低两高",
+   "rationale": "发帖和天数高，点击占比低，风险较低。"
+  },
+  {
+   "rule_id": "R103",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 2,
+    "x4_forum_ratio": 1,
+    "x4_forum_days": 0
+   },
+   "levels": [
+    2,
+    1,
+    0
+   ],
+   "text": "IF x4_forum is 高 AND x4_forum_ratio is 中 AND x4_forum_days is 低",
+   "belief": {
+    "N": 0.25,
+    "M": 0.35,
+    "S": 0.15
+   },
+   "ignorance": 0.25,
+   "theta": 1.0,
+   "pattern": "三态混合",
+   "rationale": "发帖高，点击占比中，活跃天数低，方向分歧。"
+  },
+  {
+   "rule_id": "R104",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 2,
+    "x4_forum_ratio": 1,
+    "x4_forum_days": 1
+   },
+   "levels": [
+    2,
+    1,
+    1
+   ],
+   "text": "IF x4_forum is 高 AND x4_forum_ratio is 中 AND x4_forum_days is 中",
+   "belief": {
+    "N": 0.7,
+    "M": 0.15,
+    "S": 0.02
+   },
+   "ignorance": 0.13,
+   "theta": 1.0,
+   "pattern": "两中一高",
+   "rationale": "发帖数高，其余中等，社交参与积极。"
+  },
+  {
+   "rule_id": "R105",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 2,
+    "x4_forum_ratio": 1,
+    "x4_forum_days": 2
+   },
+   "levels": [
+    2,
+    1,
+    2
+   ],
+   "text": "IF x4_forum is 高 AND x4_forum_ratio is 中 AND x4_forum_days is 高",
+   "belief": {
+    "N": 0.75,
+    "M": 0.1,
+    "S": 0.01
+   },
+   "ignorance": 0.14,
+   "theta": 1.0,
+   "pattern": "两高一中",
+   "rationale": "发帖和天数高，点击占比中，状态良好。"
+  },
+  {
+   "rule_id": "R106",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 2,
+    "x4_forum_ratio": 2,
+    "x4_forum_days": 0
+   },
+   "levels": [
+    2,
+    2,
+    0
+   ],
+   "text": "IF x4_forum is 高 AND x4_forum_ratio is 高 AND x4_forum_days is 低",
+   "belief": {
+    "N": 0.55,
+    "M": 0.25,
+    "S": 0.05
+   },
+   "ignorance": 0.15,
+   "theta": 1.0,
+   "pattern": "一低两高",
+   "rationale": "发帖和点击占比高，活跃天数低，整体安全。"
+  },
+  {
+   "rule_id": "R107",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 2,
+    "x4_forum_ratio": 2,
+    "x4_forum_days": 1
+   },
+   "levels": [
+    2,
+    2,
+    1
+   ],
+   "text": "IF x4_forum is 高 AND x4_forum_ratio is 高 AND x4_forum_days is 中",
+   "belief": {
+    "N": 0.75,
+    "M": 0.1,
+    "S": 0.01
+   },
+   "ignorance": 0.14,
+   "theta": 1.0,
+   "pattern": "两高一中",
+   "rationale": "发帖和点击占比高，天数中，社交投入充分。"
+  },
+  {
+   "rule_id": "R108",
+   "group": "X₄ 社交互动组",
+   "antecedent": {
+    "x4_forum": 2,
+    "x4_forum_ratio": 2,
+    "x4_forum_days": 2
+   },
+   "levels": [
+    2,
+    2,
+    2
+   ],
+   "text": "IF x4_forum is 高 AND x4_forum_ratio is 高 AND x4_forum_days is 高",
+   "belief": {
+    "N": 0.85,
+    "M": 0.05,
+    "S": 0.0
+   },
+   "ignorance": 0.1,
+   "theta": 1.0,
+   "pattern": "全高",
+   "rationale": "三项均高，社交互动极充分，学业风险很低。"
+  }
+ ]
+}

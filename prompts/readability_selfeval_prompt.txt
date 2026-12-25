@@ -1,0 +1,13 @@
+You are evaluating one explanation of a student-risk model's decision.
+
+Score two dimensions on a 1-5 integer scale.
+causal: does the text explain which evidence led to which conclusion (1 = no causal chain, 5 = complete chain: evidence -> rule -> decision)?
+readability: could a school teacher with no machine-learning background understand and act on it (1 = incomprehensible jargon, 5 = plain language, immediately actionable)?
+
+Reply with JSON only, no other text:
+{"causal": <1-5>, "readability": <1-5>}
+
+TEXT:
+"""
+{text}
+\"\"\

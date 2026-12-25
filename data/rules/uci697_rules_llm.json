@@ -1,0 +1,621 @@
+{
+ "dataset": "UCI 697",
+ "features": [
+  "Curricular units 2nd sem (approved)",
+  "Curricular units 2nd sem (grade)",
+  "Curricular units 2nd sem (evaluations)"
+ ],
+ "classes": [
+  "Dropout",
+  "Enrolled",
+  "Graduate"
+ ],
+ "levels": [
+  "L",
+  "M",
+  "H"
+ ],
+ "prior": "llm",
+ "validation": {
+  "n_rules": 27,
+  "gate1_semantic": "PASS（27 个前件组合互不重复，无矛盾后件）",
+  "gate2_normalisation": "PASS（27/27 满足 Σβ+β_H = 1，误差 < 1e-9）",
+  "gate3_legality": "PASS（3 属性均在数据中，档位均为 L/M/H）"
+ },
+ "rules": [
+  {
+   "rule_id": "R001",
+   "antecedent": {
+    "u2_approved": "L",
+    "u2_grade": "L",
+    "u2_evals": "L"
+   },
+   "levels": [
+    "L",
+    "L",
+    "L"
+   ],
+   "text": "IF u2_approved is L AND u2_grade is L AND u2_evals is L",
+   "belief": {
+    "Dropout": 0.72,
+    "Enrolled": 0.1,
+    "Graduate": 0.04
+   },
+   "ignorance": 0.14,
+   "theta": 1.0,
+   "rationale": "三低：学分未获、均分垫底、考核缺席 → 退学风险最高"
+  },
+  {
+   "rule_id": "R002",
+   "antecedent": {
+    "u2_approved": "L",
+    "u2_grade": "L",
+    "u2_evals": "M"
+   },
+   "levels": [
+    "L",
+    "L",
+    "M"
+   ],
+   "text": "IF u2_approved is L AND u2_grade is L AND u2_evals is M",
+   "belief": {
+    "Dropout": 0.66,
+    "Enrolled": 0.14,
+    "Graduate": 0.05
+   },
+   "ignorance": 0.1499999999999999,
+   "theta": 1.0,
+   "rationale": "过程有考核但结果极差，仍以退学为主"
+  },
+  {
+   "rule_id": "R003",
+   "antecedent": {
+    "u2_approved": "L",
+    "u2_grade": "L",
+    "u2_evals": "H"
+   },
+   "levels": [
+    "L",
+    "L",
+    "H"
+   ],
+   "text": "IF u2_approved is L AND u2_grade is L AND u2_evals is H",
+   "belief": {
+    "Dropout": 0.58,
+    "Enrolled": 0.18,
+    "Graduate": 0.08
+   },
+   "ignorance": 0.16000000000000003,
+   "theta": 1.0,
+   "rationale": "考核频繁但几乎不获批，努力未转化为学分"
+  },
+  {
+   "rule_id": "R004",
+   "antecedent": {
+    "u2_approved": "L",
+    "u2_grade": "M",
+    "u2_evals": "L"
+   },
+   "levels": [
+    "L",
+    "M",
+    "L"
+   ],
+   "text": "IF u2_approved is L AND u2_grade is M AND u2_evals is L",
+   "belief": {
+    "Dropout": 0.6,
+    "Enrolled": 0.16,
+    "Graduate": 0.07
+   },
+   "ignorance": 0.17000000000000004,
+   "theta": 1.0,
+   "rationale": "均分尚可但学分太少，考核参与不足"
+  },
+  {
+   "rule_id": "R005",
+   "antecedent": {
+    "u2_approved": "L",
+    "u2_grade": "M",
+    "u2_evals": "M"
+   },
+   "levels": [
+    "L",
+    "M",
+    "M"
+   ],
+   "text": "IF u2_approved is L AND u2_grade is M AND u2_evals is M",
+   "belief": {
+    "Dropout": 0.52,
+    "Enrolled": 0.2,
+    "Graduate": 0.1
+   },
+   "ignorance": 0.17999999999999994,
+   "theta": 1.0,
+   "rationale": "中等参与、低产出，退学与在读参半"
+  },
+  {
+   "rule_id": "R006",
+   "antecedent": {
+    "u2_approved": "L",
+    "u2_grade": "M",
+    "u2_evals": "H"
+   },
+   "levels": [
+    "L",
+    "M",
+    "H"
+   ],
+   "text": "IF u2_approved is L AND u2_grade is M AND u2_evals is H",
+   "belief": {
+    "Dropout": 0.44,
+    "Enrolled": 0.22,
+    "Graduate": 0.15
+   },
+   "ignorance": 0.18999999999999995,
+   "theta": 1.0,
+   "rationale": "高投入 + 中等均分，仍偏退学但已出现毕业可能"
+  },
+  {
+   "rule_id": "R007",
+   "antecedent": {
+    "u2_approved": "L",
+    "u2_grade": "H",
+    "u2_evals": "L"
+   },
+   "levels": [
+    "L",
+    "H",
+    "L"
+   ],
+   "text": "IF u2_approved is L AND u2_grade is H AND u2_evals is L",
+   "belief": {
+    "Dropout": 0.48,
+    "Enrolled": 0.2,
+    "Graduate": 0.13
+   },
+   "ignorance": 0.18999999999999995,
+   "theta": 1.0,
+   "rationale": "均分高但学分极低，典型「会考不会过」"
+  },
+  {
+   "rule_id": "R008",
+   "antecedent": {
+    "u2_approved": "L",
+    "u2_grade": "H",
+    "u2_evals": "M"
+   },
+   "levels": [
+    "L",
+    "H",
+    "M"
+   ],
+   "text": "IF u2_approved is L AND u2_grade is H AND u2_evals is M",
+   "belief": {
+    "Dropout": 0.38,
+    "Enrolled": 0.22,
+    "Graduate": 0.2
+   },
+   "ignorance": 0.19999999999999996,
+   "theta": 1.0,
+   "rationale": "高分 + 中等参与，学分仍是瓶颈"
+  },
+  {
+   "rule_id": "R009",
+   "antecedent": {
+    "u2_approved": "L",
+    "u2_grade": "H",
+    "u2_evals": "H"
+   },
+   "levels": [
+    "L",
+    "H",
+    "H"
+   ],
+   "text": "IF u2_approved is L AND u2_grade is H AND u2_evals is H",
+   "belief": {
+    "Dropout": 0.3,
+    "Enrolled": 0.22,
+    "Graduate": 0.26
+   },
+   "ignorance": 0.21999999999999997,
+   "theta": 1.0,
+   "rationale": "高分高分高参与却学分不足，异常格，需人工复核"
+  },
+  {
+   "rule_id": "R010",
+   "antecedent": {
+    "u2_approved": "M",
+    "u2_grade": "L",
+    "u2_evals": "L"
+   },
+   "levels": [
+    "M",
+    "L",
+    "L"
+   ],
+   "text": "IF u2_approved is M AND u2_grade is L AND u2_evals is L",
+   "belief": {
+    "Dropout": 0.54,
+    "Enrolled": 0.18,
+    "Graduate": 0.1
+   },
+   "ignorance": 0.17999999999999994,
+   "theta": 1.0,
+   "rationale": "学分中等但质量与参与双低"
+  },
+  {
+   "rule_id": "R011",
+   "antecedent": {
+    "u2_approved": "M",
+    "u2_grade": "L",
+    "u2_evals": "M"
+   },
+   "levels": [
+    "M",
+    "L",
+    "M"
+   ],
+   "text": "IF u2_approved is M AND u2_grade is L AND u2_evals is M",
+   "belief": {
+    "Dropout": 0.46,
+    "Enrolled": 0.2,
+    "Graduate": 0.14
+   },
+   "ignorance": 0.19999999999999996,
+   "theta": 1.0,
+   "rationale": "中等学分 + 中等均分，过程参与弱"
+  },
+  {
+   "rule_id": "R012",
+   "antecedent": {
+    "u2_approved": "M",
+    "u2_grade": "L",
+    "u2_evals": "H"
+   },
+   "levels": [
+    "M",
+    "L",
+    "H"
+   ],
+   "text": "IF u2_approved is M AND u2_grade is L AND u2_evals is H",
+   "belief": {
+    "Dropout": 0.38,
+    "Enrolled": 0.21,
+    "Graduate": 0.19
+   },
+   "ignorance": 0.21999999999999997,
+   "theta": 1.0,
+   "rationale": "参与高但质量中等，倾向在读偏毕业"
+  },
+  {
+   "rule_id": "R013",
+   "antecedent": {
+    "u2_approved": "M",
+    "u2_grade": "M",
+    "u2_evals": "L"
+   },
+   "levels": [
+    "M",
+    "M",
+    "L"
+   ],
+   "text": "IF u2_approved is M AND u2_grade is M AND u2_evals is L",
+   "belief": {
+    "Dropout": 0.4,
+    "Enrolled": 0.22,
+    "Graduate": 0.18
+   },
+   "ignorance": 0.19999999999999996,
+   "theta": 1.0,
+   "rationale": "中等三连，最不确定的一格"
+  },
+  {
+   "rule_id": "R014",
+   "antecedent": {
+    "u2_approved": "M",
+    "u2_grade": "M",
+    "u2_evals": "M"
+   },
+   "levels": [
+    "M",
+    "M",
+    "M"
+   ],
+   "text": "IF u2_approved is M AND u2_grade is M AND u2_evals is M",
+   "belief": {
+    "Dropout": 0.3,
+    "Enrolled": 0.24,
+    "Graduate": 0.24
+   },
+   "ignorance": 0.21999999999999997,
+   "theta": 1.0,
+   "rationale": "全面中等：在读类的主场"
+  },
+  {
+   "rule_id": "R015",
+   "antecedent": {
+    "u2_approved": "M",
+    "u2_grade": "M",
+    "u2_evals": "H"
+   },
+   "levels": [
+    "M",
+    "M",
+    "H"
+   ],
+   "text": "IF u2_approved is M AND u2_grade is M AND u2_evals is H",
+   "belief": {
+    "Dropout": 0.22,
+    "Enrolled": 0.22,
+    "Graduate": 0.34
+   },
+   "ignorance": 0.21999999999999997,
+   "theta": 1.0,
+   "rationale": "中等结果 + 高参与，偏毕业"
+  },
+  {
+   "rule_id": "R016",
+   "antecedent": {
+    "u2_approved": "M",
+    "u2_grade": "H",
+    "u2_evals": "L"
+   },
+   "levels": [
+    "M",
+    "H",
+    "L"
+   ],
+   "text": "IF u2_approved is M AND u2_grade is H AND u2_evals is L",
+   "belief": {
+    "Dropout": 0.28,
+    "Enrolled": 0.23,
+    "Graduate": 0.27
+   },
+   "ignorance": 0.21999999999999997,
+   "theta": 1.0,
+   "rationale": "高均分 + 中等学分，偏毕业但不稳"
+  },
+  {
+   "rule_id": "R017",
+   "antecedent": {
+    "u2_approved": "M",
+    "u2_grade": "H",
+    "u2_evals": "M"
+   },
+   "levels": [
+    "M",
+    "H",
+    "M"
+   ],
+   "text": "IF u2_approved is M AND u2_grade is H AND u2_evals is M",
+   "belief": {
+    "Dropout": 0.18,
+    "Enrolled": 0.2,
+    "Graduate": 0.4
+   },
+   "ignorance": 0.21999999999999997,
+   "theta": 1.0,
+   "rationale": "高均分 + 高参与，毕业倾向明确"
+  },
+  {
+   "rule_id": "R018",
+   "antecedent": {
+    "u2_approved": "M",
+    "u2_grade": "H",
+    "u2_evals": "H"
+   },
+   "levels": [
+    "M",
+    "H",
+    "H"
+   ],
+   "text": "IF u2_approved is M AND u2_grade is H AND u2_evals is H",
+   "belief": {
+    "Dropout": 0.12,
+    "Enrolled": 0.16,
+    "Graduate": 0.5
+   },
+   "ignorance": 0.21999999999999997,
+   "theta": 1.0,
+   "rationale": "高均分高参与、中等学分，接近毕业"
+  },
+  {
+   "rule_id": "R019",
+   "antecedent": {
+    "u2_approved": "H",
+    "u2_grade": "L",
+    "u2_evals": "L"
+   },
+   "levels": [
+    "H",
+    "L",
+    "L"
+   ],
+   "text": "IF u2_approved is H AND u2_grade is L AND u2_evals is L",
+   "belief": {
+    "Dropout": 0.42,
+    "Enrolled": 0.2,
+    "Graduate": 0.18
+   },
+   "ignorance": 0.19999999999999996,
+   "theta": 1.0,
+   "rationale": "学分达标但质量与参与双低，可能补考通过"
+  },
+  {
+   "rule_id": "R020",
+   "antecedent": {
+    "u2_approved": "H",
+    "u2_grade": "L",
+    "u2_evals": "M"
+   },
+   "levels": [
+    "H",
+    "L",
+    "M"
+   ],
+   "text": "IF u2_approved is H AND u2_grade is L AND u2_evals is M",
+   "belief": {
+    "Dropout": 0.32,
+    "Enrolled": 0.22,
+    "Graduate": 0.24
+   },
+   "ignorance": 0.21999999999999997,
+   "theta": 1.0,
+   "rationale": "学分达标、质量中等，偏在读"
+  },
+  {
+   "rule_id": "R021",
+   "antecedent": {
+    "u2_approved": "H",
+    "u2_grade": "L",
+    "u2_evals": "H"
+   },
+   "levels": [
+    "H",
+    "L",
+    "H"
+   ],
+   "text": "IF u2_approved is H AND u2_grade is L AND u2_evals is H",
+   "belief": {
+    "Dropout": 0.24,
+    "Enrolled": 0.21,
+    "Graduate": 0.33
+   },
+   "ignorance": 0.21999999999999997,
+   "theta": 1.0,
+   "rationale": "学分 + 高参与，偏毕业"
+  },
+  {
+   "rule_id": "R022",
+   "antecedent": {
+    "u2_approved": "H",
+    "u2_grade": "M",
+    "u2_evals": "L"
+   },
+   "levels": [
+    "H",
+    "M",
+    "L"
+   ],
+   "text": "IF u2_approved is H AND u2_grade is M AND u2_evals is L",
+   "belief": {
+    "Dropout": 0.26,
+    "Enrolled": 0.22,
+    "Graduate": 0.3
+   },
+   "ignorance": 0.21999999999999997,
+   "theta": 1.0,
+   "rationale": "学分 + 高均分、低参与，偏毕业"
+  },
+  {
+   "rule_id": "R023",
+   "antecedent": {
+    "u2_approved": "H",
+    "u2_grade": "M",
+    "u2_evals": "M"
+   },
+   "levels": [
+    "H",
+    "M",
+    "M"
+   ],
+   "text": "IF u2_approved is H AND u2_grade is M AND u2_evals is M",
+   "belief": {
+    "Dropout": 0.16,
+    "Enrolled": 0.18,
+    "Graduate": 0.44
+   },
+   "ignorance": 0.21999999999999997,
+   "theta": 1.0,
+   "rationale": "两项达标，毕业倾向明显"
+  },
+  {
+   "rule_id": "R024",
+   "antecedent": {
+    "u2_approved": "H",
+    "u2_grade": "M",
+    "u2_evals": "H"
+   },
+   "levels": [
+    "H",
+    "M",
+    "H"
+   ],
+   "text": "IF u2_approved is H AND u2_grade is M AND u2_evals is H",
+   "belief": {
+    "Dropout": 0.1,
+    "Enrolled": 0.13,
+    "Graduate": 0.55
+   },
+   "ignorance": 0.21999999999999997,
+   "theta": 1.0,
+   "rationale": "学分 + 高参与 + 高均分，强毕业"
+  },
+  {
+   "rule_id": "R025",
+   "antecedent": {
+    "u2_approved": "H",
+    "u2_grade": "H",
+    "u2_evals": "L"
+   },
+   "levels": [
+    "H",
+    "H",
+    "L"
+   ],
+   "text": "IF u2_approved is H AND u2_grade is H AND u2_evals is L",
+   "belief": {
+    "Dropout": 0.14,
+    "Enrolled": 0.17,
+    "Graduate": 0.47
+   },
+   "ignorance": 0.21999999999999997,
+   "theta": 1.0,
+   "rationale": "学分高、均分高、参与低，仍偏毕业"
+  },
+  {
+   "rule_id": "R026",
+   "antecedent": {
+    "u2_approved": "H",
+    "u2_grade": "H",
+    "u2_evals": "M"
+   },
+   "levels": [
+    "H",
+    "H",
+    "M"
+   ],
+   "text": "IF u2_approved is H AND u2_grade is H AND u2_evals is M",
+   "belief": {
+    "Dropout": 0.07,
+    "Enrolled": 0.11,
+    "Graduate": 0.6
+   },
+   "ignorance": 0.21999999999999997,
+   "theta": 1.0,
+   "rationale": "接近全优"
+  },
+  {
+   "rule_id": "R027",
+   "antecedent": {
+    "u2_approved": "H",
+    "u2_grade": "H",
+    "u2_evals": "H"
+   },
+   "levels": [
+    "H",
+    "H",
+    "H"
+   ],
+   "text": "IF u2_approved is H AND u2_grade is H AND u2_evals is H",
+   "belief": {
+    "Dropout": 0.03,
+    "Enrolled": 0.06,
+    "Graduate": 0.72
+   },
+   "ignorance": 0.19000000000000006,
+   "theta": 1.0,
+   "rationale": "三高：毕业几乎确定"
+  }
+ ]
+}

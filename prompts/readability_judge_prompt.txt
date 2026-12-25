@@ -1,0 +1,6 @@
+You are an expert in educational technology. Read the following explanation of a student risk prediction model. Rate on a 1-5 scale: can a non-technical teacher understand why the model made this prediction? 1 = completely incomprehensible, 5 = fully comprehensible. Return only the integer.
+
+TEXT:
+"""
+{text}
+\"\"\

@@ -1,0 +1,31 @@
+{
+ "tag": "v4pro__X4",
+ "model": "deepseek-v4-pro",
+ "base_url": "https://api.deepseek.com",
+ "temperature": 1.0,
+ "max_tokens": 32000,
+ "prompt": "请为「X₄ 社交互动组」（social interaction）编写学生学业风险诊断的置信规则（IF–THEN–WITH）。\n\n【本组指标及教育定义】（括号内为全样本参考分位 P10 / P50 / P90）\n- 论坛发帖数（x4_forum，Forum posts）：论坛主题帖与回帖数；参考分位 P10=0，P50=24，P90=210\n- 论坛点击占比（x4_forum_ratio，Forum click ratio）：论坛活动占全部点击的比例；参考分位 P10=0，P50=0.134，P90=0.478\n- 论坛活跃天数（x4_forum_days，Active forum days）：有论坛活动的天数；参考分位 P10=0，P50=3，P90=20\n\n参考状态定义（三项指标均为正向指标：数值越高，学业状态越安全）：\n- 低：最低约 10%（≤ P10）\n- 中：中间约 80%（P10–P90，P50 为中位）\n- 高：最高约 10%（≥ P90）\n\n【输出学业状态】N = 正常，M = 轻度预警，S = 重度预警\n\n【规则格式】\nIF 指标1 is 低/中/高 AND 指标2 is 低/中/高 AND 指标3 is 低/中/高,\nTHEN 学业风险 is (N, β_N), (M, β_M), (S, β_S), WITH 规则权重 θ\n\n【硬性约束】\n1. 每条规则的前件固定为本组三条指标，按上面给出的顺序，各取 低/中/高 之一；\n2. β_N + β_M + β_S + β_D = 1，其中 β_D 为无知度（ignorance），所有 β ∈ [0, 1]；\n3. 规则必须符合教育学常识（如“低投入 + 低成绩 + 低排名”不能判为正常）；方向相互矛盾的组合应显式给出较大的 β_D；\n4. 必须覆盖 3×3×3 = 27 种前件组合，不重不漏；规则权重 θ 统一取 1.0（后续由数据校准）；\n5. 每条规则给出 pattern（语义模式名，如 全低 / 两低一中 / 三态混合 / 全高）与 rationale（一句不超过 25 字的中文理由）。\n\n【输出 JSON 格式】（只输出这一个 JSON 对象，共 27 条规则）\n{\"rules\": [{\"levels\": [0, 0, 0], \"belief\": {\"N\": 0.08, \"M\": 0.28, \"S\": 0.55}, \"ignorance\": 0.09, \"theta\": 1.0, \"pattern\": \"全低\", \"rationale\": \"三项均为最低档，风险指向明确\"}, ...]}\nlevels 的 0 / 1 / 2 分别对应 低 / 中 / 高，顺序与上面三项指标一致。",
+ "prompt_sha1": "88b0ece2e1",
+ "called_at": "2026-12-25T12:53:53",
+ "attempt": 1,
+ "response": "{\"rules\":[{\"levels\":[0,0,0],\"belief\":{\"N\":0.03,\"M\":0.15,\"S\":0.72},\"ignorance\":0.1,\"theta\":1.0,\"pattern\":\"全低\",\"rationale\":\"三项全低，社交投入极低，学业风险很高。\"},{\"levels\":[0,0,1],\"belief\":{\"N\":0.06,\"M\":0.26,\"S\":0.6},\"ignorance\":0.08,\"theta\":1.0,\"pattern\":\"两低一中\",\"rationale\":\"发帖和点击占比低，活跃天数中，风险偏高。\"},{\"levels\":[0,0,2],\"belief\":{\"N\":0.2,\"M\":0.35,\"S\":0.25},\"ignorance\":0.2,\"theta\":1.0,\"pattern\":\"两低一高\",\"rationale\":\"发帖和点击占比低，活跃天数高，存在矛盾。\"},{\"levels\":[0,1,0],\"belief\":{\"N\":0.06,\"M\":0.26,\"S\":0.6},\"ignorance\":0.08,\"theta\":1.0,\"pattern\":\"两低一中\",\"rationale\":\"发帖和活跃天数低，点击占比中，风险偏高。\"},{\"levels\":[0,1,1],\"belief\":{\"N\":0.3,\"M\":0.45,\"S\":0.15},\"ignorance\":0.1,\"theta\":1.0,\"pattern\":\"一低两中\",\"rationale\":\"发帖数低，但点击占比和天数中，需关注。\"},{\"levels\":[0,1,2],\"belief\":{\"N\":0.25,\"M\":0.35,\"S\":0.15},\"ignorance\":0.25,\"theta\":1.0,\"pattern\":\"三态混合\",\"rationale\":\"发帖低，点击占比中，活跃天数高，状态矛盾。\"},{\"levels\":[0,2,0],\"belief\":{\"N\":0.2,\"M\":0.35,\"S\":0.25},\"ignorance\":0.2,\"theta\":1.0,\"pattern\":\"两低一高\",\"rationale\":\"发帖和活跃天数低，点击占比高，方向不一致。\"},{\"levels\":[0,2,1],\"belief\":{\"N\":0.25,\"M\":0.35,\"S\":0.15},\"ignorance\":0.25,\"theta\":1.0,\"pattern\":\"三态混合\",\"rationale\":\"发帖低，点击占比高，活跃天数中，需综合判断。\"},{\"levels\":[0,2,2],\"belief\":{\"N\":0.55,\"M\":0.25,\"S\":0.05},\"ignorance\":0.15,\"theta\":1.0,\"pattern\":\"一低两高\",\"rationale\":\"点击占比和天数高，但发帖低，整体风险较低。\"},{\"levels\":[1,0,0],\"belief\":{\"N\":0.06,\"M\":0.26,\"S\":0.6},\"ignorance\":0.08,\"theta\":1.0,\"pattern\":\"两低一中\",\"rationale\":\"发帖数中，点击占比和天数低，风险偏高。\"},{\"levels\":[1,0,1],\"belief\":{\"N\":0.3,\"M\":0.45,\"S\":0.15},\"ignorance\":0.1,\"theta\":1.0,\"pattern\":\"一低两中\",\"rationale\":\"点击占比低，但发帖数和天数中，需轻度关注。\"},{\"levels\":[1,0,2],\"belief\":{\"N\":0.25,\"M\":0.35,\"S\":0.15},\"ignorance\":0.25,\"theta\":1.0,\"pattern\":\"三态混合\",\"rationale\":\"点击占比低，发帖数中，活跃天数高，状态混合。\"},{\"levels\":[1,1,0],\"belief\":{\"N\":0.3,\"M\":0.45,\"S\":0.15},\"ignorance\":0.1,\"theta\":1.0,\"pattern\":\"一低两中\",\"rationale\":\"活跃天数低，但发帖数和点击占比中，风险中等。\"},{\"levels\":[1,1,1],\"belief\":{\"N\":0.65,\"M\":0.22,\"S\":0.03},\"ignorance\":0.1,\"theta\":1.0,\"pattern\":\"全中\",\"rationale\":\"三项均处中等，社交投入一般，状态正常。\"},{\"levels\":[1,1,2],\"belief\":{\"N\":0.7,\"M\":0.15,\"S\":0.02},\"ignorance\":0.13,\"theta\":1.0,\"pattern\":\"两中一高\",\"rationale\":\"活跃天数高，其余中等，学业态势良好。\"},{\"levels\":[1,2,0],\"belief\":{\"N\":0.25,\"M\":0.35,\"S\":0.15},\"ignorance\":0.25,\"theta\":1.0,\"pattern\":\"三态混合\",\"rationale\":\"活跃天数低，发帖数中，点击占比高，需综合。\"},{\"levels\":[1,2,1],\"belief\":{\"N\":0.7,\"M\":0.15,\"S\":0.02},\"ignorance\":0.13,\"theta\":1.0,\"pattern\":\"两中一高\",\"rationale\":\"点击占比高，其余中等，社交投入尚可。\"},{\"levels\":[1,2,2],\"belief\":{\"N\":0.75,\"M\":0.1,\"S\":0.01},\"ignorance\":0.14,\"theta\":1.0,\"pattern\":\"两高一中\",\"rationale\":\"点击占比和天数高，发帖数中等，态势良好。\"},{\"levels\":[2,0,0],\"belief\":{\"N\":0.2,\"M\":0.35,\"S\":0.25},\"ignorance\":0.2,\"theta\":1.0,\"pattern\":\"两低一高\",\"rationale\":\"点击占比和天数低，发帖数高，方向矛盾。\"},{\"levels\":[2,0,1],\"belief\":{\"N\":0.25,\"M\":0.35,\"S\":0.15},\"ignorance\":0.25,\"theta\":1.0,\"pattern\":\"三态混合\",\"rationale\":\"发帖高，点击占比低，天数中，状态不确定。\"},{\"levels\":[2,0,2],\"belief\":{\"N\":0.55,\"M\":0.25,\"S\":0.05},\"ignorance\":0.15,\"theta\":1.0,\"pattern\":\"一低两高\",\"rationale\":\"发帖和天数高，点击占比低，风险较低。\"},{\"levels\":[2,1,0],\"belief\":{\"N\":0.25,\"M\":0.35,\"S\":0.15},\"ignorance\":0.25,\"theta\":1.0,\"pattern\":\"三态混合\",\"rationale\":\"发帖高，点击占比中，活跃天数低，方向分歧。\"},{\"levels\":[2,1,1],\"belief\":{\"N\":0.7,\"M\":0.15,\"S\":0.02},\"ignorance\":0.13,\"theta\":1.0,\"pattern\":\"两中一高\",\"rationale\":\"发帖数高，其余中等，社交参与积极。\"},{\"levels\":[2,1,2],\"belief\":{\"N\":0.75,\"M\":0.1,\"S\":0.01},\"ignorance\":0.14,\"theta\":1.0,\"pattern\":\"两高一中\",\"rationale\":\"发帖和天数高，点击占比中，状态良好。\"},{\"levels\":[2,2,0],\"belief\":{\"N\":0.55,\"M\":0.25,\"S\":0.05},\"ignorance\":0.15,\"theta\":1.0,\"pattern\":\"一低两高\",\"rationale\":\"发帖和点击占比高，活跃天数低，整体安全。\"},{\"levels\":[2,2,1],\"belief\":{\"N\":0.75,\"M\":0.1,\"S\":0.01},\"ignorance\":0.14,\"theta\":1.0,\"pattern\":\"两高一中\",\"rationale\":\"发帖和点击占比高，天数中，社交投入充分。\"},{\"levels\":[2,2,2],\"belief\":{\"N\":0.85,\"M\":0.05,\"S\":0.0},\"ignorance\":0.1,\"theta\":1.0,\"pattern\":\"全高\",\"rationale\":\"三项均高，社交互动极充分，学业风险很低。\"}]}",
+ "latency": 117.37,
+ "usage": {
+  "prompt_tokens": 811,
+  "completion_tokens": 11882,
+  "total_tokens": 12693,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 10059,
+   "safety_tokens": 0
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 811
+ },
+ "finish_reason": "stop",
+ "response_model": "deepseek-v4-pro",
+ "error": "",
+ "n_parsed": 27
+}

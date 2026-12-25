@@ -1,0 +1,164 @@
+{
+ "source": "expert",
+ "seed": null,
+ "states": [
+  "N",
+  "M",
+  "S"
+ ],
+ "baseline": [
+  {
+   "rule_id": "B00",
+   "group": "原本BRB",
+   "antecedent": {
+    "x1_clicks_wk": 0,
+    "x2_tma": 0
+   },
+   "belief": [
+    0.07,
+    0.33,
+    0.6
+   ],
+   "ignorance": 0.0,
+   "theta": 1.0,
+   "pattern": "示范案例专家表",
+   "contradictory": false
+  },
+  {
+   "rule_id": "B01",
+   "group": "原本BRB",
+   "antecedent": {
+    "x1_clicks_wk": 0,
+    "x2_tma": 1
+   },
+   "belief": [
+    0.12,
+    0.4,
+    0.48
+   ],
+   "ignorance": 0.0,
+   "theta": 1.0,
+   "pattern": "示范案例专家表",
+   "contradictory": false
+  },
+  {
+   "rule_id": "B02",
+   "group": "原本BRB",
+   "antecedent": {
+    "x1_clicks_wk": 0,
+    "x2_tma": 2
+   },
+   "belief": [
+    0.2,
+    0.45,
+    0.35
+   ],
+   "ignorance": 0.1,
+   "theta": 0.8,
+   "pattern": "示范案例专家表",
+   "contradictory": true
+  },
+  {
+   "rule_id": "B10",
+   "group": "原本BRB",
+   "antecedent": {
+    "x1_clicks_wk": 1,
+    "x2_tma": 0
+   },
+   "belief": [
+    0.15,
+    0.42,
+    0.43
+   ],
+   "ignorance": 0.0,
+   "theta": 1.0,
+   "pattern": "示范案例专家表",
+   "contradictory": false
+  },
+  {
+   "rule_id": "B11",
+   "group": "原本BRB",
+   "antecedent": {
+    "x1_clicks_wk": 1,
+    "x2_tma": 1
+   },
+   "belief": [
+    0.3,
+    0.45,
+    0.25
+   ],
+   "ignorance": 0.1,
+   "theta": 0.8,
+   "pattern": "示范案例专家表",
+   "contradictory": true
+  },
+  {
+   "rule_id": "B12",
+   "group": "原本BRB",
+   "antecedent": {
+    "x1_clicks_wk": 1,
+    "x2_tma": 2
+   },
+   "belief": [
+    0.45,
+    0.38,
+    0.17
+   ],
+   "ignorance": 0.1,
+   "theta": 0.8,
+   "pattern": "示范案例专家表",
+   "contradictory": true
+  },
+  {
+   "rule_id": "B20",
+   "group": "原本BRB",
+   "antecedent": {
+    "x1_clicks_wk": 2,
+    "x2_tma": 0
+   },
+   "belief": [
+    0.35,
+    0.4,
+    0.25
+   ],
+   "ignorance": 0.1,
+   "theta": 0.8,
+   "pattern": "示范案例专家表",
+   "contradictory": true
+  },
+  {
+   "rule_id": "B21",
+   "group": "原本BRB",
+   "antecedent": {
+    "x1_clicks_wk": 2,
+    "x2_tma": 1
+   },
+   "belief": [
+    0.6,
+    0.3,
+    0.1
+   ],
+   "ignorance": 0.0,
+   "theta": 1.0,
+   "pattern": "示范案例专家表",
+   "contradictory": false
+  },
+  {
+   "rule_id": "B22",
+   "group": "原本BRB",
+   "antecedent": {
+    "x1_clicks_wk": 2,
+    "x2_tma": 2
+   },
+   "belief": [
+    0.78,
+    0.16,
+    0.06
+   ],
+   "ignorance": 0.0,
+   "theta": 1.0,
+   "pattern": "示范案例专家表",
+   "contradictory": false
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+# LICENSE — Data and documentation (CC BY 4.0)
+
+The datasets, derived data files, prediction archives, case traces and documentation in this
+repository are licensed under the **Creative Commons Attribution 4.0 International** license
+(CC BY 4.0).
+
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+## Attribution
+
+When reusing any part of this repository, please cite:
+
+1. The manuscript (see README.md §5 for the BibTeX entry), and
+2. The underlying datasets:
+   - Kuzilek, J., Hlosta, M., & Zdrahal, Z. (2017). Open University Learning Analytics dataset.
+     Scientific Data, 4, 170171. https://doi.org/10.1038/sdata.2017.171 (CC BY 4.0)
+   - Realinho, V., Vieira Martins, M., Machado, J., & Baptista, L. (2021). Predict Students'
+     Dropout and Academic Success [Dataset]. UCI Machine Learning Repository.
+     https://doi.org/10.24432/C5MC89 (CC BY 4.0)
+
+## Code
+
+The software in `code/` is licensed separately under the MIT License — see
+`code/LICENSE-MIT.txt`.

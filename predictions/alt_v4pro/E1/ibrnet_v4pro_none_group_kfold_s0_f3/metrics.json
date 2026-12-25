@@ -1,0 +1,123 @@
+{
+ "config": {
+  "stage": "E1",
+  "tag": "ibrnet_v4pro_none_group_kfold_s0_f3",
+  "arch": "ibrnet",
+  "rules": "alt",
+  "optim": "none",
+  "calibrate": "none",
+  "split": "group_kfold",
+  "seed": 0,
+  "fold": 3,
+  "lam": null
+ },
+ "n_train": 23300,
+ "n_val": 4111,
+ "n_test": 5182,
+ "test": {
+  "acc": 0.6167502894635276,
+  "macroF1": 0.5541402074650907,
+  "macroF1_weighted": 0.6174581423185411,
+  "cohen_kappa": 0.3918473661251346,
+  "warn_recall_S": 0.5416468348405521,
+  "recall_per_class": {
+   "N_Graduate": 0.8026256224535989,
+   "M_Enrolled": 0.3268348623853211,
+   "S_Dropout": 0.5416468348405521
+  },
+  "auc": 0.7517683736785252,
+  "confusion_matrix": [
+   [
+    1773,
+    364,
+    72
+   ],
+   [
+    334,
+    285,
+    253
+   ],
+   [
+    596,
+    367,
+    1138
+   ]
+  ],
+  "pred_dist": [
+   2703,
+   1016,
+   1463
+  ],
+  "true_dist": [
+   2209,
+   872,
+   2101
+  ]
+ },
+ "test_bootstrap_ci": {
+  "acc": {
+   "mean": 0.6165277884986492,
+   "ci_low": 0.6036231184870706,
+   "ci_high": 0.6285266306445387
+  },
+  "macroF1": {
+   "mean": 0.5539510118130658,
+   "ci_low": 0.5398812350056084,
+   "ci_high": 0.5665463329431868
+  },
+  "auc": {
+   "mean": 0.7516020029882436,
+   "ci_low": 0.7399331582499089,
+   "ci_high": 0.7620478539590395
+  }
+ },
+ "val": {
+  "acc": 0.5606908294818779,
+  "macroF1": 0.44082258778056804,
+  "macroF1_weighted": 0.5094418409486126,
+  "cohen_kappa": 0.26798404179170165,
+  "warn_recall_S": 0.6423841059602649,
+  "recall_per_class": {
+   "N_Graduate": 0.7494939271255061,
+   "M_Enrolled": 0.05177993527508091,
+   "S_Dropout": 0.6423841059602649
+  },
+  "auc": 0.6987405946051554,
+  "confusion_matrix": [
+   [
+    1481,
+    50,
+    445
+   ],
+   [
+    490,
+    48,
+    389
+   ],
+   [
+    407,
+    25,
+    776
+   ]
+  ],
+  "pred_dist": [
+   2378,
+   123,
+   1610
+  ],
+  "true_dist": [
+   1976,
+   927,
+   1208
+  ]
+ },
+ "diagnostics": {
+  "D_theta": 0.0,
+  "D_beta": 0.0,
+  "CiR": 0.6018518518518519
+ },
+ "val_sel_auc": null,
+ "calibrated": {},
+ "calib_params": {},
+ "wall_sec": 2.0
+}

@@ -1,0 +1,4 @@
+arch,score,argmax,calibrated,gain,folds_better
+flat,belief_weighted,0.448,0.4832,0.0351,4/5
+flat,entropy,0.448,0.3182,-0.1299,0/5
+flat,maxbeta,0.448,0.3544,-0.0936,1/5

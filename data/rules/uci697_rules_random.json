@@ -1,0 +1,621 @@
+{
+ "dataset": "UCI 697",
+ "features": [
+  "Curricular units 2nd sem (approved)",
+  "Curricular units 2nd sem (grade)",
+  "Curricular units 2nd sem (evaluations)"
+ ],
+ "classes": [
+  "Dropout",
+  "Enrolled",
+  "Graduate"
+ ],
+ "levels": [
+  "L",
+  "M",
+  "H"
+ ],
+ "prior": "random",
+ "validation": {
+  "n_rules": 27,
+  "gate1_semantic": "PASS（27 个前件组合互不重复，无矛盾后件）",
+  "gate2_normalisation": "PASS（27/27 满足 Σβ+β_H = 1，误差 < 1e-9）",
+  "gate3_legality": "PASS（3 属性均在数据中，档位均为 L/M/H）"
+ },
+ "rules": [
+  {
+   "rule_id": "R001",
+   "antecedent": {
+    "u2_approved": "L",
+    "u2_grade": "L",
+    "u2_evals": "L"
+   },
+   "levels": [
+    "L",
+    "L",
+    "L"
+   ],
+   "text": "IF u2_approved is L AND u2_grade is L AND u2_evals is L",
+   "belief": {
+    "Dropout": 0.3374252443136454,
+    "Enrolled": 0.3278789386574905,
+    "Graduate": 0.33469581702886425
+   },
+   "ignorance": -2.220446049250313e-16,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R002",
+   "antecedent": {
+    "u2_approved": "L",
+    "u2_grade": "L",
+    "u2_evals": "M"
+   },
+   "levels": [
+    "L",
+    "L",
+    "M"
+   ],
+   "text": "IF u2_approved is L AND u2_grade is L AND u2_evals is M",
+   "belief": {
+    "Dropout": 0.153826757321326,
+    "Enrolled": 0.04752200237517985,
+    "Graduate": 0.7986512403034942
+   },
+   "ignorance": 0.0,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R003",
+   "antecedent": {
+    "u2_approved": "L",
+    "u2_grade": "L",
+    "u2_evals": "H"
+   },
+   "levels": [
+    "L",
+    "L",
+    "H"
+   ],
+   "text": "IF u2_approved is L AND u2_grade is L AND u2_evals is H",
+   "belief": {
+    "Dropout": 0.30561290873637553,
+    "Enrolled": 0.6771998531045291,
+    "Graduate": 0.01718723815909506
+   },
+   "ignorance": 3.3306690738754696e-16,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R004",
+   "antecedent": {
+    "u2_approved": "L",
+    "u2_grade": "M",
+    "u2_evals": "L"
+   },
+   "levels": [
+    "L",
+    "M",
+    "L"
+   ],
+   "text": "IF u2_approved is L AND u2_grade is M AND u2_evals is L",
+   "belief": {
+    "Dropout": 0.4744111457987378,
+    "Enrolled": 0.031929122061228776,
+    "Graduate": 0.49365973214003334
+   },
+   "ignorance": 1.1102230246251565e-16,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R005",
+   "antecedent": {
+    "u2_approved": "L",
+    "u2_grade": "M",
+    "u2_evals": "M"
+   },
+   "levels": [
+    "L",
+    "M",
+    "M"
+   ],
+   "text": "IF u2_approved is L AND u2_grade is M AND u2_evals is M",
+   "belief": {
+    "Dropout": 0.5168437819447825,
+    "Enrolled": 0.11549761749148135,
+    "Graduate": 0.367658600563736
+   },
+   "ignorance": 1.1102230246251565e-16,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R006",
+   "antecedent": {
+    "u2_approved": "L",
+    "u2_grade": "M",
+    "u2_evals": "H"
+   },
+   "levels": [
+    "L",
+    "M",
+    "H"
+   ],
+   "text": "IF u2_approved is L AND u2_grade is M AND u2_evals is H",
+   "belief": {
+    "Dropout": 0.27433559260252716,
+    "Enrolled": 0.1633762913464699,
+    "Graduate": 0.5622881160510029
+   },
+   "ignorance": 0.0,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R007",
+   "antecedent": {
+    "u2_approved": "L",
+    "u2_grade": "H",
+    "u2_evals": "L"
+   },
+   "levels": [
+    "L",
+    "H",
+    "L"
+   ],
+   "text": "IF u2_approved is L AND u2_grade is H AND u2_evals is L",
+   "belief": {
+    "Dropout": 0.35181512905761214,
+    "Enrolled": 0.1612234841413615,
+    "Graduate": 0.48696138680102646
+   },
+   "ignorance": 0.0,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R008",
+   "antecedent": {
+    "u2_approved": "L",
+    "u2_grade": "H",
+    "u2_evals": "M"
+   },
+   "levels": [
+    "L",
+    "H",
+    "M"
+   ],
+   "text": "IF u2_approved is L AND u2_grade is H AND u2_evals is M",
+   "belief": {
+    "Dropout": 0.06798460218388128,
+    "Enrolled": 0.5588858786696905,
+    "Graduate": 0.3731295191464282
+   },
+   "ignorance": 0.0,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R009",
+   "antecedent": {
+    "u2_approved": "L",
+    "u2_grade": "H",
+    "u2_evals": "H"
+   },
+   "levels": [
+    "L",
+    "H",
+    "H"
+   ],
+   "text": "IF u2_approved is L AND u2_grade is H AND u2_evals is H",
+   "belief": {
+    "Dropout": 0.4296914286681301,
+    "Enrolled": 0.27328397952715144,
+    "Graduate": 0.2970245918047186
+   },
+   "ignorance": 0.0,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R010",
+   "antecedent": {
+    "u2_approved": "M",
+    "u2_grade": "L",
+    "u2_evals": "L"
+   },
+   "levels": [
+    "M",
+    "L",
+    "L"
+   ],
+   "text": "IF u2_approved is M AND u2_grade is L AND u2_evals is L",
+   "belief": {
+    "Dropout": 0.08182028075583218,
+    "Enrolled": 0.1906863713457953,
+    "Graduate": 0.7274933478983725
+   },
+   "ignorance": 0.0,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R011",
+   "antecedent": {
+    "u2_approved": "M",
+    "u2_grade": "L",
+    "u2_evals": "M"
+   },
+   "levels": [
+    "M",
+    "L",
+    "M"
+   ],
+   "text": "IF u2_approved is M AND u2_grade is L AND u2_evals is M",
+   "belief": {
+    "Dropout": 0.16459892573730442,
+    "Enrolled": 0.5353683344459704,
+    "Graduate": 0.3000327398167254
+   },
+   "ignorance": -2.220446049250313e-16,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R012",
+   "antecedent": {
+    "u2_approved": "M",
+    "u2_grade": "L",
+    "u2_evals": "H"
+   },
+   "levels": [
+    "M",
+    "L",
+    "H"
+   ],
+   "text": "IF u2_approved is M AND u2_grade is L AND u2_evals is H",
+   "belief": {
+    "Dropout": 0.1774835047450226,
+    "Enrolled": 0.34394817650208637,
+    "Graduate": 0.47856831875289085
+   },
+   "ignorance": 2.220446049250313e-16,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R013",
+   "antecedent": {
+    "u2_approved": "M",
+    "u2_grade": "M",
+    "u2_evals": "L"
+   },
+   "levels": [
+    "M",
+    "M",
+    "L"
+   ],
+   "text": "IF u2_approved is M AND u2_grade is M AND u2_evals is L",
+   "belief": {
+    "Dropout": 0.22259495626754486,
+    "Enrolled": 0.20840273858252764,
+    "Graduate": 0.5690023051499276
+   },
+   "ignorance": 0.0,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R014",
+   "antecedent": {
+    "u2_approved": "M",
+    "u2_grade": "M",
+    "u2_evals": "M"
+   },
+   "levels": [
+    "M",
+    "M",
+    "M"
+   ],
+   "text": "IF u2_approved is M AND u2_grade is M AND u2_evals is M",
+   "belief": {
+    "Dropout": 0.09827763374718669,
+    "Enrolled": 0.44140208937423026,
+    "Graduate": 0.460320276878583
+   },
+   "ignorance": 0.0,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R015",
+   "antecedent": {
+    "u2_approved": "M",
+    "u2_grade": "M",
+    "u2_evals": "H"
+   },
+   "levels": [
+    "M",
+    "M",
+    "H"
+   ],
+   "text": "IF u2_approved is M AND u2_grade is M AND u2_evals is H",
+   "belief": {
+    "Dropout": 0.4731551018766023,
+    "Enrolled": 0.03187370129831294,
+    "Graduate": 0.4949711968250848
+   },
+   "ignorance": 0.0,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R016",
+   "antecedent": {
+    "u2_approved": "M",
+    "u2_grade": "H",
+    "u2_evals": "L"
+   },
+   "levels": [
+    "M",
+    "H",
+    "L"
+   ],
+   "text": "IF u2_approved is M AND u2_grade is H AND u2_evals is L",
+   "belief": {
+    "Dropout": 0.49133828176948957,
+    "Enrolled": 0.40706311080688135,
+    "Graduate": 0.10159860742362907
+   },
+   "ignorance": 0.0,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R017",
+   "antecedent": {
+    "u2_approved": "M",
+    "u2_grade": "H",
+    "u2_evals": "M"
+   },
+   "levels": [
+    "M",
+    "H",
+    "M"
+   ],
+   "text": "IF u2_approved is M AND u2_grade is H AND u2_evals is M",
+   "belief": {
+    "Dropout": 0.38159643518939035,
+    "Enrolled": 0.1970617000376518,
+    "Graduate": 0.42134186477295776
+   },
+   "ignorance": 1.1102230246251565e-16,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R018",
+   "antecedent": {
+    "u2_approved": "M",
+    "u2_grade": "H",
+    "u2_evals": "H"
+   },
+   "levels": [
+    "M",
+    "H",
+    "H"
+   ],
+   "text": "IF u2_approved is M AND u2_grade is H AND u2_evals is H",
+   "belief": {
+    "Dropout": 0.014059867827037595,
+    "Enrolled": 0.11130728111449877,
+    "Graduate": 0.8746328510584637
+   },
+   "ignorance": 0.0,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R019",
+   "antecedent": {
+    "u2_approved": "H",
+    "u2_grade": "L",
+    "u2_evals": "L"
+   },
+   "levels": [
+    "H",
+    "L",
+    "L"
+   ],
+   "text": "IF u2_approved is H AND u2_grade is L AND u2_evals is L",
+   "belief": {
+    "Dropout": 0.8250011701476636,
+    "Enrolled": 0.11635333941565609,
+    "Graduate": 0.05864549043668041
+   },
+   "ignorance": 0.0,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R020",
+   "antecedent": {
+    "u2_approved": "H",
+    "u2_grade": "L",
+    "u2_evals": "M"
+   },
+   "levels": [
+    "H",
+    "L",
+    "M"
+   ],
+   "text": "IF u2_approved is H AND u2_grade is L AND u2_evals is M",
+   "belief": {
+    "Dropout": 0.44755473874399687,
+    "Enrolled": 0.4065817258539607,
+    "Graduate": 0.14586353540204244
+   },
+   "ignorance": 0.0,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R021",
+   "antecedent": {
+    "u2_approved": "H",
+    "u2_grade": "L",
+    "u2_evals": "H"
+   },
+   "levels": [
+    "H",
+    "L",
+    "H"
+   ],
+   "text": "IF u2_approved is H AND u2_grade is L AND u2_evals is H",
+   "belief": {
+    "Dropout": 0.2730853906774362,
+    "Enrolled": 0.34682498317593513,
+    "Graduate": 0.3800896261466288
+   },
+   "ignorance": 0.0,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R022",
+   "antecedent": {
+    "u2_approved": "H",
+    "u2_grade": "M",
+    "u2_evals": "L"
+   },
+   "levels": [
+    "H",
+    "M",
+    "L"
+   ],
+   "text": "IF u2_approved is H AND u2_grade is M AND u2_evals is L",
+   "belief": {
+    "Dropout": 0.585988654891694,
+    "Enrolled": 0.23248705193200364,
+    "Graduate": 0.18152429317630236
+   },
+   "ignorance": 0.0,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R023",
+   "antecedent": {
+    "u2_approved": "H",
+    "u2_grade": "M",
+    "u2_evals": "M"
+   },
+   "levels": [
+    "H",
+    "M",
+    "M"
+   ],
+   "text": "IF u2_approved is H AND u2_grade is M AND u2_evals is M",
+   "belief": {
+    "Dropout": 0.6209524452286505,
+    "Enrolled": 0.3525944931576355,
+    "Graduate": 0.026453061613714093
+   },
+   "ignorance": 0.0,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R024",
+   "antecedent": {
+    "u2_approved": "H",
+    "u2_grade": "M",
+    "u2_evals": "H"
+   },
+   "levels": [
+    "H",
+    "M",
+    "H"
+   ],
+   "text": "IF u2_approved is H AND u2_grade is M AND u2_evals is H",
+   "belief": {
+    "Dropout": 0.30998675917067064,
+    "Enrolled": 0.2013589466278729,
+    "Graduate": 0.48865429420145645
+   },
+   "ignorance": 0.0,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R025",
+   "antecedent": {
+    "u2_approved": "H",
+    "u2_grade": "H",
+    "u2_evals": "L"
+   },
+   "levels": [
+    "H",
+    "H",
+    "L"
+   ],
+   "text": "IF u2_approved is H AND u2_grade is H AND u2_evals is L",
+   "belief": {
+    "Dropout": 0.8415568968176128,
+    "Enrolled": 0.13779811802080005,
+    "Graduate": 0.020644985161587148
+   },
+   "ignorance": 0.0,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R026",
+   "antecedent": {
+    "u2_approved": "H",
+    "u2_grade": "H",
+    "u2_evals": "M"
+   },
+   "levels": [
+    "H",
+    "H",
+    "M"
+   ],
+   "text": "IF u2_approved is H AND u2_grade is H AND u2_evals is M",
+   "belief": {
+    "Dropout": 0.21510929428016398,
+    "Enrolled": 0.5939133211022554,
+    "Graduate": 0.19097738461758051
+   },
+   "ignorance": 1.1102230246251565e-16,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  },
+  {
+   "rule_id": "R027",
+   "antecedent": {
+    "u2_approved": "H",
+    "u2_grade": "H",
+    "u2_evals": "H"
+   },
+   "levels": [
+    "H",
+    "H",
+    "H"
+   ],
+   "text": "IF u2_approved is H AND u2_grade is H AND u2_evals is H",
+   "belief": {
+    "Dropout": 0.5076149152910787,
+    "Enrolled": 0.17937670629644814,
+    "Graduate": 0.3130083784124733
+   },
+   "ignorance": -2.220446049250313e-16,
+   "theta": 1.0,
+   "rationale": "Dirichlet(1) 随机先验"
+  }
+ ]
+}
